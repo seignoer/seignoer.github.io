@@ -268,16 +268,11 @@
                     class="w-full bg-graphite-bg border border-graphite-border rounded-xl pl-10 pr-4 py-2 text-sm text-txt-primary placeholder:text-txt-disabled focus:outline-none focus:border-accent-blue"
                 >
             </div>
-            <div class="grid grid-cols-2 gap-2">
-                <a href="#home" onclick="toggleMobileMenu()" class="btn-action px-3 py-2.5 rounded-xl text-sm font-medium text-txt-primary border border-graphite-border">Home</a>
-                <a href="#my-releases" onclick="toggleMobileMenu()" class="btn-action px-3 py-2.5 rounded-xl text-sm font-medium text-txt-primary border border-graphite-border">My Releases</a>
-                <a href="#community-apks" onclick="toggleMobileMenu()" class="btn-action px-3 py-2.5 rounded-xl text-sm font-medium text-txt-primary border border-graphite-border">Community Builds</a>
-                <a href="#posts" onclick="toggleMobileMenu()" class="btn-action px-3 py-2.5 rounded-xl text-sm font-medium text-txt-primary border border-graphite-border">Articles</a>
-            </div>
-            <div class="pt-2 border-t border-graphite-border flex items-center justify-between">
+            <div class="flex items-center justify-between gap-3">
                 <span class="text-xs text-txt-secondary">Have a community APK to suggest?</span>
-                <button onclick="toggleMobileMenu(); openSubmitModal();" class="btn-action px-3.5 py-2 rounded-xl text-txt-primary border border-graphite-border text-xs font-semibold">
-                    Suggest a Community APK
+                <button onclick="toggleMobileMenu(); openSubmitModal();" class="btn-action inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-txt-primary border border-graphite-border text-xs font-semibold whitespace-nowrap">
+                    <i data-lucide="cloud-upload" class="w-4 h-4 text-accent-violet shrink-0"></i>
+                    <span>Suggest a Community APK</span>
                 </button>
             </div>
         </div>
@@ -321,9 +316,9 @@
                             <i data-lucide="users" class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-accent-violet shrink-0"></i>
                             <span>Community Builds</span>
                         </a>
-                        <a href="#posts" class="btn-action-surface inline-flex items-center justify-center gap-1.5 sm:gap-2 px-2 sm:px-4 py-3 rounded-full border border-graphite-border text-txt-secondary hover:text-txt-primary text-[13px] sm:text-sm font-medium whitespace-nowrap">
+                        <a href="#posts" class="btn-action-surface inline-flex items-center justify-center gap-1.5 sm:gap-2.5 px-2 sm:px-6 py-3 rounded-full text-txt-primary border border-graphite-border font-semibold text-[13px] sm:text-sm whitespace-nowrap">
+                            <i data-lucide="book-open" class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-accent-violet shrink-0"></i>
                             <span>Read Articles</span>
-                            <i data-lucide="arrow-right" class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0"></i>
                         </a>
                     </div>
 
@@ -789,7 +784,7 @@
                 ? `<button type="button" onclick="openDownloadModal('${app.id}')" class="font-bold text-base sm:text-lg text-txt-primary text-left hover:text-accent-blue hover:underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue rounded-md cursor-pointer">${app.name}</button>`
                 : `<span class="font-bold text-base sm:text-lg text-txt-primary">${app.name}</span>`;
             const tagsHtml = (app.tags || []).map(tag =>
-                `<span class="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-graphite-surface2 text-txt-secondary border border-graphite-border">${tag}</span>`
+                `<span class="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-graphite-bg text-txt-secondary border border-graphite-border">${tag}</span>`
             ).join('');
 
             const actionsHtml = isReleased
@@ -846,7 +841,7 @@
         function createPostCard(post) {
             const postTags = post.tags || (post.tag ? [post.tag] : []);
             const tagsHtml = postTags.map(tag =>
-                `<span class="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-accent-violet/15 text-accent-violet border border-accent-violet/30">${tag}</span>`
+                `<span class="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-graphite-bg text-txt-secondary border border-graphite-border">${tag}</span>`
             ).join('');
             const titleHtml = post.url
                 ? `<a href="${post.url}" class="hover:text-accent-blue hover:underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue rounded-md">${post.title}</a>`
