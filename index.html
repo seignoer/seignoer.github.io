@@ -397,7 +397,7 @@
                 <div>
                     <div class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-accent-violet mb-2">
                         <i data-lucide="git-pull-request" class="w-4 h-4"></i>
-                        <span>APKs Releases by Community</span>
+                        <span>Community APK Releases</span>
                     </div>
                     <h2 class="text-2xl sm:text-3xl font-bold text-txt-primary tracking-tight">Community Builds</h2>
                     <p class="text-sm text-txt-secondary mt-1">No community APKs have been published here yet. Every future listing will credit its original author, include only apps that may legally be redistributed, and pass a VirusTotal scan before it goes live.</p>
@@ -465,10 +465,7 @@
                         </div>
                         <span class="font-bold text-lg text-txt-primary">seignoer<span class="text-accent-blue">.github.io</span></span>
                     </div>
-                    <p class="text-sm text-txt-secondary max-w-md leading-relaxed">
-                        <span class="block">A personal hub for Android apps, games, community releases, and development insights.</span>
-                        <span class="block">Built and maintained by Seignoer.</span>
-                    </p>
+                    <p class="text-sm text-txt-secondary max-w-md leading-relaxed">A personal hub for Android apps, games, community releases, and development insights. Built and maintained by Seignoer.</p>
                     
                     <!-- Connect & Community (brand icons: Simple Icons, CC0, embedded inline) -->
                     <div class="pt-1">
@@ -500,7 +497,7 @@
                         <span>Donate &amp; Support</span>
                     </h4>
                     <div class="p-4 rounded-2xl bg-graphite-bg border border-graphite-border space-y-3">
-                        <p class="text-xs text-txt-secondary leading-relaxed">
+                        <p class="text-xs text-txt-secondary leading-relaxed text-center">
                             If you enjoy my work and find my projects useful, consider supporting the development. Your contributions help to keep these projects alive and future releases coming.
                         </p>
                         <a href="https://seignoer.s.gy/" target="_blank" rel="noopener" class="btn-donate w-full inline-flex items-center justify-center gap-2.5 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm shadow-md">
@@ -523,13 +520,12 @@
                 </div>
             </div>
 
-            <div class="pt-5 flex flex-col items-center text-center gap-1 text-[11px] leading-relaxed uppercase text-txt-secondary">
-                <p>&copy; <span id="copyright-year">2026</span> SEIGNOER.GITHUB.IO</p>
-                <p>A SEIGLABS PROJECT</p>
-                <p>DESIGNED &amp; DEVELOPED BY SEIGNOER</p>
+            <div class="pt-5 flex flex-col items-center text-center gap-1.5 text-xs text-txt-secondary">
+                <p class="font-semibold text-txt-primary">&copy; <span id="copyright-year">2026</span> seignoer.github.io</p>
+                <p>A Seiglabs Project. Designed &amp; Developed by Seignoer</p>
                 <p class="font-mono inline-flex items-center gap-1.5 mt-1" title="Visitor counter">
                     <i data-lucide="eye" class="w-3.5 h-3.5 text-accent-blue"></i>
-                    <span>VISITORS:</span>
+                    <span>Visitor:</span>
                     <span id="visitor-count">-----</span>
                 </p>
             </div>
@@ -539,7 +535,7 @@
     <!-- Back to top -->
     <button id="back-to-top" type="button" aria-label="Back to top" title="Back to top"
         class="btn-gradience fixed bottom-5 right-5 z-40 w-11 h-11 rounded-full shadow-material-2 border border-txt-primary/10 flex items-center justify-center opacity-0 pointer-events-none translate-y-3 transition-[opacity,transform] duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue">
-        <i data-lucide="rocket" class="w-5 h-5"></i>
+        <i data-lucide="rocket" class="w-5 h-5 -rotate-45"></i>
     </button>
 
     <!-- ==================== MODAL 1: CHANGELOG DIALOG ==================== -->
@@ -776,15 +772,15 @@
         function createApkCard(app) {
             const isReleased = app.status === 'released';
             const officialChipHtml = isReleased
-                ? `<span class="inline-flex items-center gap-1 font-mono text-[10px] sm:text-[11px] px-2 sm:px-2.5 py-0.5 rounded-md bg-accent-blue/15 text-accent-blue border border-accent-blue/30 whitespace-nowrap shrink-0">
-                     <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#4388FF" d="M12 1.7l2.5 2 3.2-.3 1.1 3 3 1.1-.3 3.2 2 2.5-2 2.5.3 3.2-3 1.1-1.1 3-3.2-.3-2.5 2-2.5-2-3.2.3-1.1-3-3-1.1.3-3.2-2-2.5 2-2.5-.3-3.2 3-1.1 1.1-3 3.2.3z"/><path d="m8.6 12.3 2.3 2.3 4.6-4.9" fill="none" stroke="#F2F3F5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Official
+                ? `<span class="inline-flex items-center gap-1 font-mono text-[10px] sm:text-[11px] px-2 sm:px-2.5 py-0.5 rounded-full bg-accent-blue/15 leading-none text-accent-blue border border-accent-blue/30 whitespace-nowrap shrink-0">
+                     <svg class="block w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#4388FF" d="M12 1.7l2.5 2 3.2-.3 1.1 3 3 1.1-.3 3.2 2 2.5-2 2.5.3 3.2-3 1.1-1.1 3-3.2-.3-2.5 2-2.5-2-3.2.3-1.1-3-3-1.1.3-3.2-2-2.5 2-2.5-.3-3.2 3-1.1 1.1-3 3.2.3z"/><path d="m8.6 12.3 2.3 2.3 4.6-4.9" fill="none" stroke="#F2F3F5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="leading-none">Official</span>
                    </span>`
                 : '';
             const titleHtml = isReleased
                 ? `<button type="button" onclick="openDownloadModal('${app.id}')" class="font-bold text-base sm:text-lg text-txt-primary text-left hover:text-accent-blue hover:underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue rounded-md cursor-pointer">${app.name}</button>`
                 : `<span class="font-bold text-base sm:text-lg text-txt-primary">${app.name}</span>`;
             const tagsHtml = (app.tags || []).map(tag =>
-                `<span class="font-mono text-[11px] px-2.5 py-0.5 rounded-md bg-graphite-bg text-txt-secondary border border-graphite-border">${tag}</span>`
+                `<span class="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-graphite-bg text-txt-secondary border border-graphite-border">${tag}</span>`
             ).join('');
 
             const actionsHtml = isReleased
@@ -841,7 +837,7 @@
         function createPostCard(post) {
             const postTags = post.tags || (post.tag ? [post.tag] : []);
             const tagsHtml = postTags.map(tag =>
-                `<span class="font-mono text-[11px] px-2.5 py-0.5 rounded-md bg-graphite-bg text-txt-secondary border border-graphite-border">${tag}</span>`
+                `<span class="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-graphite-bg text-txt-secondary border border-graphite-border">${tag}</span>`
             ).join('');
             const titleHtml = post.url
                 ? `<a href="${post.url}" class="hover:text-accent-blue hover:underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue rounded-md">${post.title}</a>`
