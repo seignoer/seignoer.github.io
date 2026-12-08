@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>seignoer.github.io — Android Releases, Community Hub & Tech Notes</title>
-    <meta name="description" content="The official home of Seignoer's Android apps — Gradience, a free creative graphics editor from Seiglabs, plus upcoming releases, curated community APKs, and technical notes.">
+    <meta name="description" content="A curated home for Seignoer's Android releases, Material Design 3, community builds, and technical notes — led by Gradience, a free creative graphics editor from Seiglabs.">
     
     <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -128,7 +128,7 @@
                             <span class="font-bold text-lg tracking-tight text-txt-primary">seignoer</span>
                             <span class="font-mono text-xs px-1.5 py-0.5 rounded-md bg-graphite-surface2 text-accent-blue border border-graphite-border">.github.io</span>
                         </div>
-                        <span class="text-[11px] text-txt-secondary hidden sm:block">Android Releases & Tech Notes</span>
+                        <span class="text-[11px] text-txt-secondary hidden sm:block">Android Builds & Engineering Notes</span>
                     </div>
                 </a>
 
@@ -145,20 +145,53 @@
                             <span>Categories</span>
                             <i data-lucide="chevron-down" class="w-4 h-4 transition-transform duration-200" id="icon-dropdown-categories"></i>
                         </button>
-                        <div id="dropdown-categories" class="hidden absolute left-0 mt-2 w-60 rounded-2xl bg-graphite-surface2 border border-graphite-border shadow-material-2 p-2 z-50">
+                        <div id="dropdown-categories" class="hidden absolute left-0 mt-2 w-72 max-h-[70vh] overflow-y-auto rounded-2xl bg-graphite-surface2 border border-graphite-border shadow-material-2 p-2 z-50">
                             <div class="px-3 py-1.5 text-[11px] font-mono uppercase tracking-wider text-txt-disabled">Filter by category</div>
                             <button onclick="filterFromDropdown('All')" class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-sm text-txt-primary hover:bg-graphite-surface transition-colors">
-                                <span class="flex items-center gap-2.5"><i data-lucide="layers" class="w-4 h-4 text-accent-blue"></i> All Apps</span>
+                                <span class="flex items-center gap-2.5"><i data-lucide="layers" class="w-4 h-4 text-accent-blue"></i> All Categories</span>
                                 <span class="font-mono text-xs text-txt-secondary">All</span>
                             </button>
-                            <button onclick="filterFromDropdown('Creative Tools')" class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-sm text-txt-primary hover:bg-graphite-surface transition-colors">
-                                <span class="flex items-center gap-2.5"><i data-lucide="palette" class="w-4 h-4 text-accent-violet"></i> Creative Tools</span>
+                            <button onclick="filterFromDropdown('Design & Creativity')" class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-sm text-txt-primary hover:bg-graphite-surface transition-colors">
+                                <span class="flex items-center gap-2.5"><i data-lucide="palette" class="w-4 h-4 text-accent-violet"></i> Design & Creativity</span>
                                 <span class="font-mono text-xs text-txt-secondary">1</span>
                             </button>
-                            <button onclick="filterFromDropdown('Coming Soon')" class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-sm text-txt-primary hover:bg-graphite-surface transition-colors">
-                                <span class="flex items-center gap-2.5"><i data-lucide="hourglass" class="w-4 h-4 text-accent-blue"></i> Coming Soon</span>
-                                <span class="font-mono text-xs text-txt-secondary">3</span>
+                            <button onclick="filterFromDropdown('Tools & Tweaks')" class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-sm text-txt-primary hover:bg-graphite-surface transition-colors">
+                                <span class="flex items-center gap-2.5"><i data-lucide="sliders-horizontal" class="w-4 h-4 text-accent-violet"></i> Tools & Tweaks</span>
+                                <span class="font-mono text-xs text-txt-secondary">0</span>
                             </button>
+                            <button onclick="filterFromDropdown('Root / Magisk')" class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-sm text-txt-primary hover:bg-graphite-surface transition-colors">
+                                <span class="flex items-center gap-2.5"><i data-lucide="terminal" class="w-4 h-4 text-accent-violet"></i> Root / Magisk</span>
+                                <span class="font-mono text-xs text-txt-secondary">0</span>
+                            </button>
+                            <button onclick="filterFromDropdown('Extractor & Archive')" class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-sm text-txt-primary hover:bg-graphite-surface transition-colors">
+                                <span class="flex items-center gap-2.5"><i data-lucide="archive" class="w-4 h-4 text-accent-violet"></i> Extractor & Archive</span>
+                                <span class="font-mono text-xs text-txt-secondary">1</span>
+                            </button>
+                            <button onclick="filterFromDropdown('Translator')" class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-sm text-txt-primary hover:bg-graphite-surface transition-colors">
+                                <span class="flex items-center gap-2.5"><i data-lucide="languages" class="w-4 h-4 text-accent-violet"></i> Translator</span>
+                                <span class="font-mono text-xs text-txt-secondary">1</span>
+                            </button>
+                            <button onclick="filterFromDropdown('Lyrics & Islamic')" class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-sm text-txt-primary hover:bg-graphite-surface transition-colors">
+                                <span class="flex items-center gap-2.5"><i data-lucide="music" class="w-4 h-4 text-accent-violet"></i> Lyrics & Islamic</span>
+                                <span class="font-mono text-xs text-txt-secondary">1</span>
+                            </button>
+                            <button onclick="filterFromDropdown('Audio & Media')" class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-sm text-txt-primary hover:bg-graphite-surface transition-colors">
+                                <span class="flex items-center gap-2.5"><i data-lucide="headphones" class="w-4 h-4 text-accent-violet"></i> Audio & Media</span>
+                                <span class="font-mono text-xs text-txt-secondary">0</span>
+                            </button>
+                            <button onclick="filterFromDropdown('Customization')" class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-sm text-txt-primary hover:bg-graphite-surface transition-colors">
+                                <span class="flex items-center gap-2.5"><i data-lucide="paintbrush" class="w-4 h-4 text-accent-violet"></i> Customization</span>
+                                <span class="font-mono text-xs text-txt-secondary">0</span>
+                            </button>
+                            <button onclick="filterFromDropdown('Game Mods')" class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-sm text-txt-primary hover:bg-graphite-surface transition-colors">
+                                <span class="flex items-center gap-2.5"><i data-lucide="gamepad-2" class="w-4 h-4 text-accent-violet"></i> Game Mods</span>
+                                <span class="font-mono text-xs text-txt-secondary">0</span>
+                            </button>
+                            <button onclick="filterFromDropdown('Game Ports & Revived')" class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-sm text-txt-primary hover:bg-graphite-surface transition-colors">
+                                <span class="flex items-center gap-2.5"><i data-lucide="rocket" class="w-4 h-4 text-accent-violet"></i> Game Ports & Revived</span>
+                                <span class="font-mono text-xs text-txt-secondary">0</span>
+                            </button>
+                        </div>
                     </div>
 
                     <!-- Interactive Dropdown: Resources -->
@@ -168,23 +201,16 @@
                             <i data-lucide="chevron-down" class="w-4 h-4 transition-transform duration-200" id="icon-dropdown-resources"></i>
                         </button>
                         <div id="dropdown-resources" class="hidden absolute right-0 mt-2 w-64 rounded-2xl bg-graphite-surface2 border border-graphite-border shadow-material-2 p-2 z-50">
-                            <div class="px-3 py-1.5 text-[11px] font-mono uppercase tracking-wider text-txt-disabled">Official Links</div>
+                            <div class="px-3 py-1.5 text-[11px] font-mono uppercase tracking-wider text-txt-disabled">Ecosystem &amp; Links</div>
                             <a href="https://github.com/seignoer/seignoer.github.io" target="_blank" rel="noopener" class="flex items-center justify-between px-3 py-2.5 rounded-xl text-sm text-txt-primary hover:bg-graphite-surface transition-colors">
                                 <span class="flex items-center gap-2.5"><i data-lucide="github" class="w-4 h-4 text-txt-primary"></i> GitHub Repository</span>
                                 <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-txt-secondary"></i>
                             </a>
-                            <a href="https://seignoer.s.gy/" target="_blank" rel="noopener" class="flex items-center justify-between px-3 py-2.5 rounded-xl text-sm text-txt-primary hover:bg-graphite-surface transition-colors">
-                                <span class="flex items-center gap-2.5"><i data-lucide="coffee" class="w-4 h-4 text-[#FFDD00]"></i> Buy Me a Coffee</span>
+                            <a href="https://t.me/seignoer_archive" target="_blank" rel="noopener" class="flex items-center justify-between px-3 py-2.5 rounded-xl text-sm text-txt-primary hover:bg-graphite-surface transition-colors">
+                                <span class="flex items-center gap-2.5"><i data-lucide="send" class="w-4 h-4 text-accent-blue"></i> Telegram Channel</span>
                                 <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-txt-secondary"></i>
                             </a>
-                            <a href="mailto:gradienceapp@gmail.com" class="flex items-center justify-between px-3 py-2.5 rounded-xl text-sm text-txt-primary hover:bg-graphite-surface transition-colors">
-                                <span class="flex items-center gap-2.5"><i data-lucide="mail" class="w-4 h-4 text-accent-blue"></i> Support Email</span>
-                                <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-txt-secondary"></i>
-                            </a>
-                            <div class="my-1 border-t border-graphite-border"></div>
-                            <button onclick="openSubmitModal()" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-accent-violet hover:bg-accent-violet/10 transition-colors">
-                                <span class="flex items-center gap-2.5"><i data-lucide="plus-circle" class="w-4 h-4"></i> Suggest a Community APK</span>
-                            </button>
+                        </div>
                     </div>
                 </nav>
 
@@ -196,7 +222,7 @@
                         <input 
                             type="text" 
                             id="global-search" 
-                            placeholder="Search apps…" 
+                            placeholder="Search APKs, versions, posts..." 
                             class="w-full bg-graphite-surface border border-graphite-border rounded-full pl-10 pr-8 py-1.5 text-sm text-txt-primary placeholder:text-txt-disabled focus:outline-none focus:border-accent-blue focus:bg-graphite-surface2 transition-all"
                         >
                         <button id="clear-search" onclick="clearSearch()" aria-label="Clear search" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-txt-secondary hover:text-txt-primary">
@@ -220,7 +246,7 @@
                 <input 
                     type="text" 
                     id="mobile-search" 
-                    placeholder="Search apps…" 
+                    placeholder="Search APKs, versions, posts..." 
                     class="w-full bg-graphite-bg border border-graphite-border rounded-xl pl-10 pr-4 py-2 text-sm text-txt-primary placeholder:text-txt-disabled focus:outline-none focus:border-accent-blue"
                 >
             </div>
@@ -251,20 +277,20 @@
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 relative z-10">
                 <div class="max-w-3xl">
                     <!-- Status Pill -->
-                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-graphite-surface border border-graphite-border mb-6 shadow-material-1">
+                    <div class="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-1.5 rounded-full bg-graphite-surface border border-graphite-border mb-6 shadow-material-1 whitespace-nowrap">
                         <span class="w-2 h-2 rounded-full bg-accent-blue animate-pulse"></span>
-                        <span class="font-mono text-xs text-txt-secondary">A SEIGLABS PROJECT</span>
+                        <span class="font-mono text-[11px] sm:text-xs text-txt-secondary">REPO STATUS: <span class="text-txt-primary font-semibold">ACTIVE &amp; VERIFIED</span></span>
                         <span class="text-graphite-border">|</span>
-                        <span class="font-mono text-xs text-accent-violet">Gradience v0.8.6</span>
+                        <span class="font-mono text-[11px] sm:text-xs text-accent-violet">Gradience v0.8.6</span>
                     </div>
 
                     <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-txt-primary leading-[1.15] mb-5">
-                        Android apps by Seignoer, led by
-                        <span class="bg-gradient-to-r from-accent-blue to-accent-violet bg-clip-text text-transparent">Gradience</span>.
+                        Hi, I'm Seignoer, and welcome to
+                        <span class="bg-gradient-to-r from-accent-blue to-accent-violet bg-clip-text text-transparent">seignoer.github.io</span>
                     </h1>
 
                     <p class="text-base sm:text-lg text-txt-secondary leading-relaxed mb-8 max-w-2xl">
-                        Welcome to <span class="font-mono text-txt-primary">seignoer.github.io</span> — the official home of Seignoer&rsquo;s Android apps. Leading the lineup is <strong class="text-txt-primary">Gradience</strong>, <em>Where Colors Meet Brilliance</em>: a creative graphics editor where every feature is free, with no ads and nothing locked behind a premium tier. Three more apps are in the works, while the first community picks and articles are being prepared.
+                        Here, you can find my Android releases, apps, games, and development insights. This website is my personal repository for the Android apps and games I build, alongside community releases, including revived apps and games, mods, and custom builds.
                     </p>
 
                     <!-- CTA Buttons -->
@@ -275,10 +301,10 @@
                         </a>
                         <a href="#community-apks" class="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-graphite-surface hover:bg-graphite-surface2 text-txt-primary border border-graphite-border font-semibold text-sm transition-all">
                             <i data-lucide="users" class="w-4 h-4 text-accent-violet"></i>
-                            <span>Community APKs</span>
+                            <span>Community Builds</span>
                         </a>
                         <a href="#posts" class="inline-flex items-center gap-2 px-4 py-3 rounded-full text-txt-secondary hover:text-txt-primary text-sm font-medium transition-colors">
-                            <span>Posts &amp; Notes</span>
+                            <span>Read Articles</span>
                             <i data-lucide="arrow-right" class="w-4 h-4"></i>
                         </a>
                     </div>
@@ -286,16 +312,16 @@
                     <!-- Quick stats: real figures, updated from the data below -->
                     <div class="grid grid-cols-3 sm:inline-flex gap-3 sm:gap-4 p-2 rounded-2xl bg-graphite-surface/90 border border-graphite-border backdrop-blur-sm">
                         <div class="px-4 py-2 rounded-xl bg-graphite-bg/70 border border-graphite-border/60">
-                            <div class="font-mono text-lg sm:text-xl font-bold text-txt-primary" id="stat-flagship">1</div>
-                            <div class="text-xs text-txt-secondary">Flagship Release</div>
+                            <div class="font-mono text-lg sm:text-xl font-bold text-txt-primary" id="stat-my-releases">4</div>
+                            <div class="text-xs text-txt-secondary">My Releases</div>
                         </div>
                         <div class="px-4 py-2 rounded-xl bg-graphite-bg/70 border border-graphite-border/60">
-                            <div class="font-mono text-lg sm:text-xl font-bold text-accent-violet" id="stat-coming-soon">3</div>
-                            <div class="text-xs text-txt-secondary">Coming Soon</div>
+                            <div class="font-mono text-lg sm:text-xl font-bold text-accent-violet" id="stat-community">0</div>
+                            <div class="text-xs text-txt-secondary">Community APKs</div>
                         </div>
                         <div class="px-4 py-2 rounded-xl bg-graphite-bg/70 border border-graphite-border/60">
-                            <div class="font-mono text-lg sm:text-xl font-bold text-accent-blue" id="stat-community-posts">0</div>
-                            <div class="text-xs text-txt-secondary">Community &amp; Articles</div>
+                            <div class="font-mono text-lg sm:text-xl font-bold text-accent-blue" id="stat-posts">0</div>
+                            <div class="text-xs text-txt-secondary">Tech Posts</div>
                         </div>
                     </div>
                 </div>
@@ -310,13 +336,13 @@
                 <div class="flex flex-wrap items-center gap-2 relative" id="filter-controls-wrapper">
                     <!-- Source Filter Pills -->
                     <button onclick="setSourceFilter('all')" data-src="all" class="src-pill active px-3.5 py-1.5 rounded-full text-xs font-semibold bg-accent-blue text-white transition-all whitespace-nowrap">
-                        All Apps
+                        All Builds
                     </button>
                     <button onclick="setSourceFilter('my')" data-src="my" class="src-pill px-3.5 py-1.5 rounded-full text-xs font-medium bg-graphite-surface text-txt-secondary border border-graphite-border hover:text-txt-primary hover:bg-graphite-surface2 transition-all whitespace-nowrap">
                         My Releases
                     </button>
                     <button onclick="setSourceFilter('community')" data-src="community" class="src-pill px-3.5 py-1.5 rounded-full text-xs font-medium bg-graphite-surface text-txt-secondary border border-graphite-border hover:text-txt-primary hover:bg-graphite-surface2 transition-all whitespace-nowrap">
-                        Community APKs
+                        Community Builds
                     </button>
 
                     <span class="h-4 w-[1px] bg-graphite-border mx-0.5 hidden sm:inline-block"></span>
@@ -346,7 +372,7 @@
                 <!-- Right: Active Filter Indicator -->
                 <div class="flex items-center gap-2 text-xs text-txt-secondary">
                     <span class="hidden md:inline">Active filter:</span>
-                    <span id="filter-status-label" class="font-mono px-2.5 py-1 rounded-lg bg-graphite-surface border border-graphite-border text-txt-primary">All Apps &bull; All Categories</span>
+                    <span id="filter-status-label" class="font-mono px-2.5 py-1 rounded-lg bg-graphite-surface border border-graphite-border text-txt-primary">All Builds &bull; All Categories</span>
                 </div>
             </div>
         </div>
@@ -357,10 +383,10 @@
                 <div>
                     <div class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-accent-blue mb-2">
                         <i data-lucide="shield-check" class="w-4 h-4"></i>
-                        <span>Official Seignoer Apps</span>
+                        <span>Official Signed Builds</span>
                     </div>
                     <h2 class="text-2xl sm:text-3xl font-bold text-txt-primary tracking-tight">My Releases</h2>
-                    <p class="text-sm text-txt-secondary mt-1">Android apps designed and developed by Seignoer. Gradience leads the lineup, with three more releases on the way.</p>
+                    <p class="text-sm text-txt-secondary mt-1">Android apps and modules developed and signed directly by Seignoer.</p>
                 </div>
                 <div class="flex items-center gap-2 text-xs font-mono text-txt-secondary bg-graphite-surface px-3 py-1.5 rounded-xl border border-graphite-border">
                     <i data-lucide="key-round" class="w-3.5 h-3.5 text-accent-blue"></i>
@@ -454,24 +480,28 @@
                         <span class="font-bold text-lg text-txt-primary">seignoer<span class="text-accent-blue">.github.io</span></span>
                     </div>
                     <p class="text-sm text-txt-secondary max-w-md leading-relaxed">
-                        The official site for Gradience and Seignoer&rsquo;s upcoming Android apps. A Seiglabs Project — designed and developed by Seignoer.
+                        A fast, static home for independent Android releases, carefully curated community APKs, and modern interface design notes. A Seiglabs Project — designed and developed by Seignoer.
                     </p>
                     
-                    <!-- Verified official links -->
+                    <!-- Connect & Community -->
                     <div class="pt-1">
-                        <span class="block text-[11px] font-mono uppercase tracking-wider text-txt-disabled mb-2.5">Official Links</span>
+                        <span class="block text-[11px] font-mono uppercase tracking-wider text-txt-disabled mb-2.5">Connect &amp; Community</span>
                         <div class="flex flex-wrap items-center gap-2.5">
-                            <a href="https://github.com/seignoer/seignoer.github.io" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-graphite-bg border border-graphite-border text-txt-secondary hover:text-txt-primary hover:border-txt-primary/50 transition-colors text-xs font-medium" aria-label="GitHub">
-                                <i data-lucide="github" class="w-4 h-4"></i>
-                                <span>GitHub</span>
+                            <a href="https://www.youtube.com/@seignoer" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-graphite-bg border border-graphite-border text-txt-secondary hover:text-[#FF0000] hover:border-[#FF0000]/50 transition-colors text-xs font-medium" aria-label="YouTube">
+                                <i data-lucide="youtube" class="w-4 h-4"></i>
+                                <span>YouTube</span>
+                            </a>
+                            <a href="https://discord.gg/seignoer" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-graphite-bg border border-graphite-border text-txt-secondary hover:text-[#5865F2] hover:border-[#5865F2]/50 transition-colors text-xs font-medium" aria-label="Discord">
+                                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                                <span>Discord</span>
+                            </a>
+                            <a href="https://t.me/seignoer_archive" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-graphite-bg border border-graphite-border text-txt-secondary hover:text-accent-blue hover:border-accent-blue/50 transition-colors text-xs font-medium" aria-label="Telegram">
+                                <i data-lucide="send" class="w-4 h-4"></i>
+                                <span>Telegram</span>
                             </a>
                             <a href="mailto:gradienceapp@gmail.com" class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-graphite-bg border border-graphite-border text-txt-secondary hover:text-accent-blue hover:border-accent-blue/50 transition-colors text-xs font-medium" aria-label="Support email">
                                 <i data-lucide="mail" class="w-4 h-4"></i>
                                 <span>Support Email</span>
-                            </a>
-                            <a href="https://seignoer.s.gy/" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-graphite-bg border border-graphite-border text-txt-secondary hover:text-[#FFDD00] hover:border-[#FFDD00]/50 transition-colors text-xs font-medium" aria-label="Buy Me a Coffee">
-                                <i data-lucide="coffee" class="w-4 h-4"></i>
-                                <span>Buy Me a Coffee</span>
                             </a>
                         </div>
                     </div>
@@ -479,13 +509,14 @@
 
                 <!-- Col 2: navigation -->
                 <div class="md:col-span-3">
-                    <h4 class="text-xs font-mono uppercase tracking-wider text-txt-primary font-semibold mb-4">Explore</h4>
+                    <h4 class="text-xs font-mono uppercase tracking-wider text-txt-primary font-semibold mb-4">Navigation &amp; Archive</h4>
                     <ul class="space-y-2.5 text-sm text-txt-secondary">
                         <li><a href="#home" class="hover:text-accent-blue transition-colors">Home</a></li>
                         <li><a href="#my-releases" class="hover:text-accent-blue transition-colors">My Releases</a></li>
                         <li><a href="#community-apks" class="hover:text-accent-blue transition-colors">Community APKs</a></li>
                         <li><a href="#posts" class="hover:text-accent-blue transition-colors">Posts &amp; Notes</a></li>
                         <li><button onclick="openSubmitModal()" class="hover:text-accent-violet transition-colors text-left">Suggest a Community APK</button></li>
+                        <li><a href="https://github.com/seignoer/seignoer.github.io" target="_blank" rel="noopener" class="hover:text-accent-blue transition-colors">GitHub Repository</a></li>
                     </ul>
                 </div>
 
@@ -515,8 +546,8 @@
             </div>
 
             <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-txt-disabled">
-                <p>&copy; 2026 Seiglabs. Designed and developed by Seignoer.</p>
-                <p class="font-mono">Hosted on GitHub Pages</p>
+                <p>&copy; 2026 seignoer.github.io. Designed with the Graphite Dark &amp; Material 3 scheme.</p>
+                <p class="font-mono">Hosted on GitHub Pages &bull; No Trackers</p>
             </div>
         </div>
     </footer>
@@ -640,11 +671,11 @@
                 name: 'Gradience',
                 package: 'com.seignoer.gradience',
                 version: 'v0.8.6',
-                category: 'Creative Tools',
+                category: 'Design & Creativity',
                 author: 'Seignoer',
                 iconBg: 'from-accent-blue to-accent-violet',
                 iconName: 'palette',
-                metaLabel: 'Flagship • Every feature free',
+                metaLabel: '4.71 MB • 8 Dec 2026',
                 description: 'Where Colors Meet Brilliance. A creative graphics editor for Android: design graphics and illustrations, edit and retouch photos, and remove backgrounds with layers, brushes, text, masks, gradients, and effects. Every feature is free, with no ads and no premium lock.',
                 changelog: [
                     {
@@ -694,27 +725,27 @@
                 name: 'CPK Forge',
                 package: 'Official details to come',
                 version: 'Coming Soon',
-                category: 'Coming Soon',
+                category: 'Extractor & Archive',
                 author: 'Seignoer',
                 iconBg: 'from-graphite-surface2 to-graphite-border',
-                iconName: 'package',
+                iconName: 'archive',
                 metaLabel: 'In development',
-                description: 'CPK Forge is an upcoming app from Seignoer, currently in development. Official details will be announced here when it is ready for release.',
+                description: 'CPK Forge is an upcoming Extractor & Archive app from Seignoer, currently in development. Official details will be announced here when it is ready for release.',
                 changelog: []
             },
             {
                 id: 'codespeak',
                 type: 'my',
                 status: 'coming-soon',
-                name: 'Codespeak',
+                name: 'CodeSpeak',
                 package: 'Official details to come',
                 version: 'Coming Soon',
-                category: 'Coming Soon',
+                category: 'Translator',
                 author: 'Seignoer',
                 iconBg: 'from-graphite-surface2 to-graphite-border',
-                iconName: 'code',
+                iconName: 'languages',
                 metaLabel: 'In development',
-                description: 'Codespeak is an upcoming app from Seignoer, currently in development. Official details will be announced here when it is ready for release.',
+                description: 'CodeSpeak is an upcoming Translator app from Seignoer, currently in development. Official details will be announced here when it is ready for release.',
                 changelog: []
             },
             {
@@ -724,27 +755,40 @@
                 name: 'My Bustanul Muhibbin',
                 package: 'Official details to come',
                 version: 'Coming Soon',
-                category: 'Coming Soon',
+                category: 'Lyrics & Islamic',
                 author: 'Seignoer',
                 iconBg: 'from-graphite-surface2 to-graphite-border',
-                iconName: 'layers',
+                iconName: 'music',
                 metaLabel: 'In development',
-                description: 'My Bustanul Muhibbin is an upcoming app from Seignoer, currently in development. Official details will be announced here when it is ready for release.',
+                description: 'My Bustanul Muhibbin is an upcoming Lyrics & Islamic app from Seignoer, currently in development. Official details will be announced here when it is ready for release.',
                 changelog: []
             }
         ];
 
-        // Categories shown in the popover
+        // App categories (site taxonomy): one category per app, used by the
+        // category filter in My Releases and Community APKs.
         const categoryList = [
             { id: 'All', label: 'All Categories', icon: 'layers' },
-            { id: 'Creative Tools', label: 'Creative Tools', icon: 'palette' },
-            { id: 'Coming Soon', label: 'Coming Soon', icon: 'hourglass' }
+            { id: 'Design & Creativity', label: 'Design & Creativity', icon: 'palette' },
+            { id: 'Tools & Tweaks', label: 'Tools & Tweaks', icon: 'sliders-horizontal' },
+            { id: 'Root / Magisk', label: 'Root / Magisk', icon: 'terminal' },
+            { id: 'Extractor & Archive', label: 'Extractor & Archive', icon: 'archive' },
+            { id: 'Translator', label: 'Translator', icon: 'languages' },
+            { id: 'Lyrics & Islamic', label: 'Lyrics & Islamic', icon: 'music' },
+            { id: 'Audio & Media', label: 'Audio & Media', icon: 'headphones' },
+            { id: 'Customization', label: 'Customization', icon: 'paintbrush' },
+            { id: 'Game Mods', label: 'Game Mods', icon: 'gamepad-2' },
+            { id: 'Game Ports & Revived', label: 'Game Ports & Revived', icon: 'rocket' }
         ];
 
         // 2. POSTS
         // No real articles have been published yet, so the Posts section shows
         // an honest empty state until the first piece is ready.
         // When real articles are added, link each card to its article page.
+        // Article tags (site taxonomy, one primary tag per post, optionally a
+        // second): Android Engineering; UI / Design System; Kotlin;
+        // Jetpack Compose; Performance; Security & Guide; System API;
+        // DevOps & CI/CD; Game Modding; Announcement.
         const postsData = [];
 
         // State Management
@@ -760,7 +804,7 @@
             const isReleased = app.status === 'released';
             const badgeHtml = isReleased
                 ? `<span class="inline-flex items-center gap-1 font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-accent-blue/15 text-accent-blue border border-accent-blue/30">
-                     <i data-lucide="badge-check" class="w-3 h-3"></i> Official Flagship
+                     <i data-lucide="badge-check" class="w-3 h-3"></i> Official
                    </span>`
                 : `<span class="inline-flex items-center gap-1 font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-accent-violet/15 text-accent-violet border border-accent-violet/30">
                      <i data-lucide="hourglass" class="w-3 h-3"></i> Coming Soon
@@ -866,11 +910,12 @@
         function renderAll() {
             const query = currentSearch.toLowerCase().trim();
 
-            // Real stats: released flagship apps, apps coming soon, and the
-            // combined count of published community entries and articles.
-            document.getElementById('stat-flagship').textContent = apksData.filter(a => a.type === 'my' && a.status === 'released').length;
-            document.getElementById('stat-coming-soon').textContent = apksData.filter(a => a.type === 'my' && a.status === 'coming-soon').length;
-            document.getElementById('stat-community-posts').textContent = apksData.filter(a => a.type === 'community').length + postsData.length;
+            // Real stats, counted from the data: My Releases (including the
+            // apps still in development), published Community APKs, and
+            // published Tech Posts.
+            document.getElementById('stat-my-releases').textContent = apksData.filter(a => a.type === 'my').length;
+            document.getElementById('stat-community').textContent = apksData.filter(a => a.type === 'community').length;
+            document.getElementById('stat-posts').textContent = postsData.length;
 
             // Filter APKs
             const filteredApks = apksData.filter(app => {
@@ -912,7 +957,7 @@
 
             myGrid.innerHTML = myReleases.length
                 ? myReleases.map(createApkCard).join('')
-                : `<div class="col-span-full p-8 rounded-3xl bg-graphite-surface border border-graphite-border text-center text-sm text-txt-secondary">No Seignoer apps match your current search or filters.</div>`;
+                : `<div class="col-span-full p-8 rounded-3xl bg-graphite-surface border border-graphite-border text-center text-sm text-txt-secondary">No apps in this category yet. Try another category, or clear your search to see everything.</div>`;
 
             const hasCommunityData = apksData.some(a => a.type === 'community');
             comGrid.innerHTML = communityReleases.length
@@ -1016,16 +1061,16 @@
         // 4. INTERACTIVE FILTERS, CATEGORY POPOVER & SEARCH
         function updateFilterStatusLabel() {
             const srcMap = {
-                'all': 'All Apps',
+                'all': 'All Builds',
                 'my': 'My Releases',
-                'community': 'Community APKs'
+                'community': 'Community Builds'
             };
             const catLabel = currentCategory === 'All' ? 'All Categories' : currentCategory;
             document.getElementById('filter-status-label').textContent = `${srcMap[currentSourceFilter]} • ${catLabel}`;
 
             const badge = document.getElementById('active-cat-badge');
             if (currentCategory !== 'All') {
-                badge.textContent = currentCategory;
+                badge.textContent = '1';
                 badge.classList.remove('hidden');
             } else {
                 badge.classList.add('hidden');
