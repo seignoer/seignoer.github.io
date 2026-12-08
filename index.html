@@ -565,9 +565,14 @@
                 </div>
             </div>
 
-            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-txt-disabled">
-                <p>&copy; <span id="copyright-year">2026</span> seignoer.github.io. Designed with the Graphite Dark &amp; Material 3 scheme.</p>
-                <p class="font-mono">Hosted on GitHub Pages &bull; No Analytics</p>
+            <div class="pt-6 flex flex-col items-center text-center gap-1.5 text-xs text-txt-secondary">
+                <p>&copy; <span id="copyright-year">2026</span> seignoer.github.io</p>
+                <p>A Seiglabs Project. Designed &amp; developed by Seignoer</p>
+                <p class="font-mono inline-flex items-center gap-1.5 mt-1" title="Unique visitors">
+                    <i data-lucide="eye" class="w-3.5 h-3.5 text-accent-blue"></i>
+                    <span>Visitors:</span>
+                    <span id="visitor-count" class="text-txt-primary font-semibold">—</span>
+                </p>
             </div>
         </div>
     </footer>
@@ -1353,11 +1358,27 @@
             }
         }
 
+        // Count unique visitors with CounterAPI (no account or key required).
+        async function updateVisitorCount() {
+            const el = document.getElementById('visitor-count');
+            if (!el) return;
+            try {
+                const response = await fetch('https://counterapi.com/api/seignoer.github.io/view/homepage?unique=true');
+                if (!response.ok) return;
+                const data = await response.json();
+                if (typeof data.value !== 'number') return;
+                el.textContent = data.value.toLocaleString('en-US');
+            } catch (error) {
+                // Keep the dash placeholder if the counter cannot be reached.
+            }
+        }
+
         // Initial render on load
         window.addEventListener('DOMContentLoaded', () => {
             const yearEl = document.getElementById('copyright-year');
             if (yearEl) yearEl.textContent = new Date().getFullYear();
             updateRepoActivityMonth();
+            updateVisitorCount();
             updateFilterStatusLabel();
             renderAll();
         });
