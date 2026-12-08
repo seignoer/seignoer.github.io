@@ -568,7 +568,7 @@
             <div class="pt-6 flex flex-col items-center text-center gap-1.5 text-xs text-txt-secondary">
                 <p>&copy; <span id="copyright-year">2026</span> seignoer.github.io</p>
                 <p>A Seiglabs Project. Designed &amp; developed by Seignoer</p>
-                <p class="font-mono inline-flex items-center gap-1.5 mt-1" title="Unique visitors">
+                <p class="font-mono inline-flex items-center gap-1.5 mt-1" title="Visitor counter">
                     <i data-lucide="eye" class="w-3.5 h-3.5 text-accent-blue"></i>
                     <span>Visitors:</span>
                     <span id="visitor-count" class="text-txt-primary font-semibold">—</span>
@@ -1358,23 +1358,36 @@
             }
         }
 
-        // Count unique visitors with CounterAPI (no account or key required).
-        // JSONP is used because the API does not send CORS headers for fetch().
-        function updateVisitorCount() {
+        // Visitor counter via Abacus (free, no account or key, CORS enabled).
+        // One count per browser session, so refreshing does not inflate it.
+        async function updateVisitorCount() {
             const el = document.getElementById('visitor-count');
             if (!el) return;
-            window.__seignoerVisitorCount = function (data) {
-                if (data && typeof data.value === 'number') {
-                    el.textContent = data.value.toLocaleString('en-US');
+            const base = 'https://abacus.jasoncameron.dev';
+            const counterPath = '/seignoer.github.io/homepage-visitors';
+            let counted = false;
+            try {
+                counted = sessionStorage.getItem('seignoer-visitor-counted') === '1';
+            } catch (error) {
+                counted = false;
+            }
+            try {
+                const response = await fetch(base + (counted ? '/get' : '/hit') + counterPath, {
+                    mode: 'cors',
+                    cache: 'no-store'
+                });
+                if (!response.ok) return;
+                const data = await response.json();
+                if (typeof data.value !== 'number') return;
+                el.textContent = data.value.toLocaleString('en-US');
+                try {
+                    sessionStorage.setItem('seignoer-visitor-counted', '1');
+                } catch (error) {
+                    // Session storage unavailable; the count still displays.
                 }
-            };
-            const script = document.createElement('script');
-            script.src = 'https://counterapi.com/api/seignoer.github.io/view/homepage?unique=true&callback=__seignoerVisitorCount';
-            script.async = true;
-            script.onerror = function () {
+            } catch (error) {
                 // Keep the dash placeholder if the counter cannot be reached.
-            };
-            document.head.appendChild(script);
+            }
         }
 
         // Initial render on load
