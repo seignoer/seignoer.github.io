@@ -102,17 +102,42 @@
             transform: translateY(-2px);
         }
 
-        /* Gradience button states: idle solid, gradient only while pressed */
-        .btn-gradience {
+        /* Gradience button states (BUTTON-STATES.md): action buttons idle
+           solid graphite, hover slightly lighter without gradient, gradient
+           blue-violet only while pressed and gone the instant it is released.
+           No ripple, no background transition. Exceptions: primary CTA and
+           selected chips keep an idle gradient as a selection marker. */
+        .btn-gradience, .btn-action, .btn-menu, .btn-social {
             background: #23262E;
-            color: #F2F3F5;
         }
-        .btn-gradience:hover {
+        .btn-menu, .btn-action-surface {
+            background: #1A1D23;
+        }
+        .btn-gradience:hover, .btn-action:hover, .btn-social:hover {
             background: #2C2F38;
         }
-        .btn-gradience:active {
+        .btn-menu:hover, .btn-action-surface:hover {
+            background: #23262E;
+        }
+        .btn-gradience:active, .btn-action:active, .btn-menu:active,
+        .btn-action-surface:active, .btn-social:active {
             background: linear-gradient(90deg, #4388FF, #7C4DFF);
             color: #F2F3F5;
+        }
+        .btn-action:active *, .btn-menu:active *, .btn-action-surface:active *,
+        .btn-social:active * {
+            color: #F2F3F5 !important;
+        }
+        /* Social buttons keep brand color on hover, but pressed text is white */
+        .btn-social:active {
+            color: #F2F3F5 !important;
+        }
+        .btn-cta, .btn-selected {
+            background: linear-gradient(90deg, #4388FF, #7C4DFF);
+            color: #F2F3F5;
+        }
+        .btn-disabled {
+            background: #23262E;
         }
         .btn-donate {
             background: #F5A623;
@@ -173,60 +198,60 @@
 
                 <!-- Desktop Navigation -->
                 <nav class="hidden lg:flex items-center gap-1">
-                    <a href="#home" class="px-3.5 py-2 rounded-full text-sm font-medium text-txt-primary hover:bg-graphite-surface2 transition-colors">Home</a>
-                    <a href="#my-releases" class="px-3.5 py-2 rounded-full text-sm font-medium text-txt-secondary hover:text-txt-primary hover:bg-graphite-surface2 transition-colors">My Releases</a>
-                    <a href="#community-apks" class="px-3.5 py-2 rounded-full text-sm font-medium text-txt-secondary hover:text-txt-primary hover:bg-graphite-surface2 transition-colors">Community APKs</a>
-                    <a href="#posts" class="px-3.5 py-2 rounded-full text-sm font-medium text-txt-secondary hover:text-txt-primary hover:bg-graphite-surface2 transition-colors">Posts</a>
+                    <a href="#home" class="btn-menu px-3.5 py-2 rounded-full text-sm font-medium text-txt-primary">Home</a>
+                    <a href="#my-releases" class="btn-menu px-3.5 py-2 rounded-full text-sm font-medium text-txt-secondary hover:text-txt-primary">My Releases</a>
+                    <a href="#community-apks" class="btn-menu px-3.5 py-2 rounded-full text-sm font-medium text-txt-secondary hover:text-txt-primary">Community APKs</a>
+                    <a href="#posts" class="btn-menu px-3.5 py-2 rounded-full text-sm font-medium text-txt-secondary hover:text-txt-primary">Posts</a>
 
                     <!-- Interactive Dropdown: Categories -->
                     <div class="relative" id="dropdown-categories-wrapper">
-                        <button type="button" onclick="toggleDropdown('dropdown-categories')" class="flex items-center gap-1.5 px-3.5 py-2 rounded-full text-sm font-medium text-txt-secondary hover:text-txt-primary hover:bg-graphite-surface2 transition-colors">
+                        <button type="button" onclick="toggleDropdown('dropdown-categories')" class="btn-menu flex items-center gap-1.5 px-3.5 py-2 rounded-full text-sm font-medium text-txt-secondary hover:text-txt-primary">
                             <span>Categories</span>
                             <i data-lucide="chevron-down" class="w-4 h-4 transition-transform duration-200" id="icon-dropdown-categories"></i>
                         </button>
                         <div id="dropdown-categories" class="hidden absolute left-0 mt-2 w-72 max-h-[70vh] overflow-y-auto rounded-2xl bg-graphite-surface2 border border-graphite-border shadow-material-2 p-2 z-50">
                             <div class="px-3 py-1.5 text-[11px] font-mono uppercase tracking-wider text-txt-disabled">Filter by category</div>
-                            <button onclick="filterFromDropdown('All')" class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-sm text-txt-primary hover:bg-graphite-surface transition-colors">
+                            <button onclick="filterFromDropdown('All')" class="btn-action w-full flex items-center justify-between px-3 py-2 rounded-xl text-sm text-txt-primary">
                                 <span class="flex items-center gap-2.5"><i data-lucide="layers" class="w-4 h-4 text-accent-blue"></i> All Categories</span>
                                 <span class="font-mono text-xs text-txt-secondary" data-category-count="All">4</span>
                             </button>
-                            <button onclick="filterFromDropdown('Design & Creativity')" class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-sm text-txt-primary hover:bg-graphite-surface transition-colors">
+                            <button onclick="filterFromDropdown('Design & Creativity')" class="btn-action w-full flex items-center justify-between px-3 py-2 rounded-xl text-sm text-txt-primary">
                                 <span class="flex items-center gap-2.5"><i data-lucide="palette" class="w-4 h-4 text-accent-violet"></i> Design & Creativity</span>
                                 <span class="font-mono text-xs text-txt-secondary" data-category-count="Design & Creativity">1</span>
                             </button>
-                            <button onclick="filterFromDropdown('Tools & Tweaks')" class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-sm text-txt-primary hover:bg-graphite-surface transition-colors">
+                            <button onclick="filterFromDropdown('Tools & Tweaks')" class="btn-action w-full flex items-center justify-between px-3 py-2 rounded-xl text-sm text-txt-primary">
                                 <span class="flex items-center gap-2.5"><i data-lucide="sliders-horizontal" class="w-4 h-4 text-accent-violet"></i> Tools & Tweaks</span>
                                 <span class="font-mono text-xs text-txt-secondary" data-category-count="Tools & Tweaks">0</span>
                             </button>
-                            <button onclick="filterFromDropdown('Root / Magisk')" class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-sm text-txt-primary hover:bg-graphite-surface transition-colors">
+                            <button onclick="filterFromDropdown('Root / Magisk')" class="btn-action w-full flex items-center justify-between px-3 py-2 rounded-xl text-sm text-txt-primary">
                                 <span class="flex items-center gap-2.5"><i data-lucide="terminal" class="w-4 h-4 text-accent-violet"></i> Root / Magisk</span>
                                 <span class="font-mono text-xs text-txt-secondary" data-category-count="Root / Magisk">0</span>
                             </button>
-                            <button onclick="filterFromDropdown('Extractor & Archive')" class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-sm text-txt-primary hover:bg-graphite-surface transition-colors">
+                            <button onclick="filterFromDropdown('Extractor & Archive')" class="btn-action w-full flex items-center justify-between px-3 py-2 rounded-xl text-sm text-txt-primary">
                                 <span class="flex items-center gap-2.5"><i data-lucide="archive" class="w-4 h-4 text-accent-violet"></i> Extractor & Archive</span>
                                 <span class="font-mono text-xs text-txt-secondary" data-category-count="Extractor & Archive">1</span>
                             </button>
-                            <button onclick="filterFromDropdown('Translator')" class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-sm text-txt-primary hover:bg-graphite-surface transition-colors">
+                            <button onclick="filterFromDropdown('Translator')" class="btn-action w-full flex items-center justify-between px-3 py-2 rounded-xl text-sm text-txt-primary">
                                 <span class="flex items-center gap-2.5"><i data-lucide="languages" class="w-4 h-4 text-accent-violet"></i> Translator</span>
                                 <span class="font-mono text-xs text-txt-secondary" data-category-count="Translator">1</span>
                             </button>
-                            <button onclick="filterFromDropdown('Lyrics & Islamic')" class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-sm text-txt-primary hover:bg-graphite-surface transition-colors">
+                            <button onclick="filterFromDropdown('Lyrics & Islamic')" class="btn-action w-full flex items-center justify-between px-3 py-2 rounded-xl text-sm text-txt-primary">
                                 <span class="flex items-center gap-2.5"><i data-lucide="music" class="w-4 h-4 text-accent-violet"></i> Lyrics & Islamic</span>
                                 <span class="font-mono text-xs text-txt-secondary" data-category-count="Lyrics & Islamic">1</span>
                             </button>
-                            <button onclick="filterFromDropdown('Audio & Media')" class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-sm text-txt-primary hover:bg-graphite-surface transition-colors">
+                            <button onclick="filterFromDropdown('Audio & Media')" class="btn-action w-full flex items-center justify-between px-3 py-2 rounded-xl text-sm text-txt-primary">
                                 <span class="flex items-center gap-2.5"><i data-lucide="headphones" class="w-4 h-4 text-accent-violet"></i> Audio & Media</span>
                                 <span class="font-mono text-xs text-txt-secondary" data-category-count="Audio & Media">0</span>
                             </button>
-                            <button onclick="filterFromDropdown('Customization')" class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-sm text-txt-primary hover:bg-graphite-surface transition-colors">
+                            <button onclick="filterFromDropdown('Customization')" class="btn-action w-full flex items-center justify-between px-3 py-2 rounded-xl text-sm text-txt-primary">
                                 <span class="flex items-center gap-2.5"><i data-lucide="paintbrush" class="w-4 h-4 text-accent-violet"></i> Customization</span>
                                 <span class="font-mono text-xs text-txt-secondary" data-category-count="Customization">0</span>
                             </button>
-                            <button onclick="filterFromDropdown('Game Mods')" class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-sm text-txt-primary hover:bg-graphite-surface transition-colors">
+                            <button onclick="filterFromDropdown('Game Mods')" class="btn-action w-full flex items-center justify-between px-3 py-2 rounded-xl text-sm text-txt-primary">
                                 <span class="flex items-center gap-2.5"><i data-lucide="gamepad-2" class="w-4 h-4 text-accent-violet"></i> Game Mods</span>
                                 <span class="font-mono text-xs text-txt-secondary" data-category-count="Game Mods">0</span>
                             </button>
-                            <button onclick="filterFromDropdown('Game Ports & Revived')" class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-sm text-txt-primary hover:bg-graphite-surface transition-colors">
+                            <button onclick="filterFromDropdown('Game Ports & Revived')" class="btn-action w-full flex items-center justify-between px-3 py-2 rounded-xl text-sm text-txt-primary">
                                 <span class="flex items-center gap-2.5"><i data-lucide="rocket" class="w-4 h-4 text-accent-violet"></i> Game Ports & Revived</span>
                                 <span class="font-mono text-xs text-txt-secondary" data-category-count="Game Ports & Revived">0</span>
                             </button>
@@ -235,17 +260,17 @@
 
                     <!-- Interactive Dropdown: Resources -->
                     <div class="relative" id="dropdown-resources-wrapper">
-                        <button type="button" onclick="toggleDropdown('dropdown-resources')" class="flex items-center gap-1.5 px-3.5 py-2 rounded-full text-sm font-medium text-txt-secondary hover:text-txt-primary hover:bg-graphite-surface2 transition-colors">
+                        <button type="button" onclick="toggleDropdown('dropdown-resources')" class="btn-menu flex items-center gap-1.5 px-3.5 py-2 rounded-full text-sm font-medium text-txt-secondary hover:text-txt-primary">
                             <span>Resources</span>
                             <i data-lucide="chevron-down" class="w-4 h-4 transition-transform duration-200" id="icon-dropdown-resources"></i>
                         </button>
                         <div id="dropdown-resources" class="hidden absolute right-0 mt-2 w-64 rounded-2xl bg-graphite-surface2 border border-graphite-border shadow-material-2 p-2 z-50">
                             <div class="px-3 py-1.5 text-[11px] font-mono uppercase tracking-wider text-txt-disabled">Ecosystem &amp; Links</div>
-                            <a href="https://github.com/seignoer/seignoer.github.io" target="_blank" rel="noopener" class="flex items-center justify-between px-3 py-2.5 rounded-xl text-sm text-txt-primary hover:bg-graphite-surface transition-colors">
+                            <a href="https://github.com/seignoer/seignoer.github.io" target="_blank" rel="noopener" class="btn-action flex items-center justify-between px-3 py-2.5 rounded-xl text-sm text-txt-primary">
                                 <span class="flex items-center gap-2.5"><svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="#F2F3F5" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg> GitHub Repository</span>
                                 <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-txt-secondary"></i>
                             </a>
-                            <a href="https://seignoer.s.gy/telegram" target="_blank" rel="noopener" class="flex items-center justify-between px-3 py-2.5 rounded-xl text-sm text-txt-primary hover:bg-graphite-surface transition-colors">
+                            <a href="https://seignoer.s.gy/telegram" target="_blank" rel="noopener" class="btn-action flex items-center justify-between px-3 py-2.5 rounded-xl text-sm text-txt-primary">
                                 <span class="flex items-center gap-2.5"><svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" viewBox="0 0 24 24" fill="#26A5E4" aria-hidden="true" focusable="false"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg> Telegram Channel</span>
                                 <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-txt-secondary"></i>
                             </a>
@@ -264,15 +289,15 @@
                             placeholder="Search APKs, versions, posts..." 
                             aria-label="Search APKs, versions, and posts"
                             autocomplete="off"
-                            class="w-full bg-graphite-surface border border-graphite-border rounded-full pl-10 pr-8 py-1.5 text-sm text-txt-primary placeholder:text-txt-disabled focus:outline-none focus:border-accent-blue focus:bg-graphite-surface2 transition-all"
+                            class="w-full bg-graphite-surface border border-graphite-border rounded-full pl-10 pr-8 py-1.5 text-sm text-txt-primary placeholder:text-txt-disabled focus:outline-none focus:border-accent-blue focus:bg-graphite-surface2"
                         >
-                        <button id="clear-search" onclick="clearSearch()" aria-label="Clear search" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-txt-secondary hover:text-txt-primary">
+                        <button id="clear-search" onclick="clearSearch()" aria-label="Clear search" class="btn-action hidden absolute right-1.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full items-center justify-center text-txt-secondary hover:text-txt-primary">
                             <i data-lucide="x" class="w-3.5 h-3.5"></i>
                         </button>
                     </div>
 
                     <!-- Mobile Menu Button -->
-                    <button type="button" id="mobile-menu-btn" onclick="toggleMobileMenu()" class="lg:hidden p-2.5 rounded-xl bg-graphite-surface border border-graphite-border text-txt-primary hover:bg-graphite-surface2 transition-colors" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu">
+                    <button type="button" id="mobile-menu-btn" onclick="toggleMobileMenu()" class="btn-action-surface lg:hidden p-2.5 rounded-xl border border-graphite-border text-txt-primary" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu">
                         <i data-lucide="menu" class="w-5 h-5" id="mobile-menu-icon-open"></i>
                         <i data-lucide="x" class="w-5 h-5 hidden" id="mobile-menu-icon-close"></i>
                     </button>
@@ -295,14 +320,14 @@
                 >
             </div>
             <div class="grid grid-cols-2 gap-2">
-                <a href="#home" onclick="toggleMobileMenu()" class="px-3 py-2.5 rounded-xl bg-graphite-bg text-sm font-medium text-txt-primary border border-graphite-border">Home</a>
-                <a href="#my-releases" onclick="toggleMobileMenu()" class="px-3 py-2.5 rounded-xl bg-graphite-bg text-sm font-medium text-txt-primary border border-graphite-border">My Releases</a>
-                <a href="#community-apks" onclick="toggleMobileMenu()" class="px-3 py-2.5 rounded-xl bg-graphite-bg text-sm font-medium text-txt-primary border border-graphite-border">Community APKs</a>
-                <a href="#posts" onclick="toggleMobileMenu()" class="px-3 py-2.5 rounded-xl bg-graphite-bg text-sm font-medium text-txt-primary border border-graphite-border">Posts & Notes</a>
+                <a href="#home" onclick="toggleMobileMenu()" class="btn-action px-3 py-2.5 rounded-xl text-sm font-medium text-txt-primary border border-graphite-border">Home</a>
+                <a href="#my-releases" onclick="toggleMobileMenu()" class="btn-action px-3 py-2.5 rounded-xl text-sm font-medium text-txt-primary border border-graphite-border">My Releases</a>
+                <a href="#community-apks" onclick="toggleMobileMenu()" class="btn-action px-3 py-2.5 rounded-xl text-sm font-medium text-txt-primary border border-graphite-border">Community APKs</a>
+                <a href="#posts" onclick="toggleMobileMenu()" class="btn-action px-3 py-2.5 rounded-xl text-sm font-medium text-txt-primary border border-graphite-border">Posts & Notes</a>
             </div>
             <div class="pt-2 border-t border-graphite-border flex items-center justify-between">
                 <span class="text-xs text-txt-secondary">Have a community APK to suggest?</span>
-                <button onclick="toggleMobileMenu(); openSubmitModal();" class="px-3.5 py-2 rounded-xl bg-accent-violet/15 text-accent-violet border border-accent-violet/30 text-xs font-semibold">
+                <button onclick="toggleMobileMenu(); openSubmitModal();" class="btn-action px-3.5 py-2 rounded-xl text-txt-primary border border-graphite-border text-xs font-semibold">
                     Suggest a Community APK
                 </button>
             </div>
@@ -339,15 +364,15 @@
 
                     <!-- CTA Buttons -->
                     <div class="flex flex-wrap items-center gap-3.5 mb-10">
-                        <a href="#my-releases" class="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-accent-blue hover:bg-accent-blue/90 text-txt-primary font-semibold text-sm shadow-glow-blue transition-all">
+                        <a href="#my-releases" class="btn-cta inline-flex items-center gap-2.5 px-6 py-3 rounded-full font-semibold text-sm">
                             <i data-lucide="download" class="w-4 h-4"></i>
                             <span>Explore My Releases</span>
                         </a>
-                        <a href="#community-apks" class="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-graphite-surface hover:bg-graphite-surface2 text-txt-primary border border-graphite-border font-semibold text-sm transition-all">
+                        <a href="#community-apks" class="btn-action-surface inline-flex items-center gap-2.5 px-6 py-3 rounded-full text-txt-primary border border-graphite-border font-semibold text-sm">
                             <i data-lucide="users" class="w-4 h-4 text-accent-violet"></i>
                             <span>Community Builds</span>
                         </a>
-                        <a href="#posts" class="inline-flex items-center gap-2 px-4 py-3 rounded-full text-txt-secondary hover:text-txt-primary text-sm font-medium transition-colors">
+                        <a href="#posts" class="btn-action-surface inline-flex items-center gap-2 px-4 py-3 rounded-full border border-graphite-border text-txt-secondary hover:text-txt-primary text-sm font-medium">
                             <span>Read Articles</span>
                             <i data-lucide="arrow-right" class="w-4 h-4"></i>
                         </a>
@@ -379,13 +404,13 @@
                 <!-- Left: source tabs + category popover button -->
                 <div class="flex flex-wrap items-center gap-2 relative" id="filter-controls-wrapper">
                     <!-- Source Filter Pills -->
-                    <button onclick="setSourceFilter('all')" data-src="all" class="src-pill active px-3.5 py-1.5 rounded-full text-xs font-semibold bg-accent-blue text-txt-primary transition-all whitespace-nowrap">
+                    <button onclick="setSourceFilter('all')" data-src="all" class="src-pill active btn-selected px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap">
                         All Builds
                     </button>
-                    <button onclick="setSourceFilter('my')" data-src="my" class="src-pill px-3.5 py-1.5 rounded-full text-xs font-medium bg-graphite-surface text-txt-secondary border border-graphite-border hover:text-txt-primary hover:bg-graphite-surface2 transition-all whitespace-nowrap">
+                    <button onclick="setSourceFilter('my')" data-src="my" class="src-pill btn-action-surface px-3.5 py-1.5 rounded-full text-xs font-medium text-txt-secondary border border-graphite-border hover:text-txt-primary whitespace-nowrap">
                         My Releases
                     </button>
-                    <button onclick="setSourceFilter('community')" data-src="community" class="src-pill px-3.5 py-1.5 rounded-full text-xs font-medium bg-graphite-surface text-txt-secondary border border-graphite-border hover:text-txt-primary hover:bg-graphite-surface2 transition-all whitespace-nowrap">
+                    <button onclick="setSourceFilter('community')" data-src="community" class="src-pill btn-action-surface px-3.5 py-1.5 rounded-full text-xs font-medium text-txt-secondary border border-graphite-border hover:text-txt-primary whitespace-nowrap">
                         Community Builds
                     </button>
 
@@ -393,7 +418,7 @@
 
                     <!-- Category button (opens the category tag popover) -->
                     <div class="relative" id="category-popover-wrapper">
-                        <button type="button" id="category-popover-btn" onclick="toggleCategoryPopover()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-graphite-surface2 hover:bg-graphite-border/80 text-txt-primary border border-graphite-border hover:border-accent-violet/60 transition-all whitespace-nowrap shadow-sm">
+                        <button type="button" id="category-popover-btn" onclick="toggleCategoryPopover()" class="btn-action inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold text-txt-primary border border-graphite-border whitespace-nowrap shadow-sm">
                             <i data-lucide="tag" class="w-3.5 h-3.5 text-accent-violet"></i>
                             <span>Category</span>
                             <span id="active-cat-badge" class="hidden font-mono text-[10px] px-1.5 py-0.2 rounded-full bg-accent-violet text-txt-primary">1</span>
@@ -404,7 +429,7 @@
                         <div id="category-popover" class="hidden absolute left-0 mt-2.5 w-72 sm:w-80 rounded-2xl bg-graphite-surface2 border border-graphite-border shadow-material-2 p-3.5 z-50">
                             <div class="flex items-center justify-between pb-2.5 mb-2.5 border-b border-graphite-border">
                                 <span class="font-mono text-[11px] uppercase tracking-wider text-txt-secondary font-semibold">Choose a category</span>
-                                <button type="button" onclick="setCategoryFilter('All')" class="text-[11px] text-accent-blue hover:underline font-medium">Reset</button>
+                                <button type="button" onclick="setCategoryFilter('All')" class="btn-action px-2 py-1 rounded-lg text-[11px] text-txt-secondary hover:text-txt-primary font-medium">Reset</button>
                             </div>
                             <div class="flex flex-wrap gap-1.5" id="category-popover-tags">
                                 <!-- Filled dynamically by JS -->
@@ -460,7 +485,7 @@
                     <h2 class="text-2xl sm:text-3xl font-bold text-txt-primary tracking-tight">Community APKs</h2>
                     <p class="text-sm text-txt-secondary mt-1">No community APKs have been published here yet. Every future listing will credit its original author, include only apps that may legally be redistributed, and pass a VirusTotal scan before it goes live.</p>
                 </div>
-                <button onclick="openSubmitModal()" class="self-start sm:self-auto inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-graphite-surface hover:bg-graphite-surface2 text-txt-primary border border-graphite-border hover:border-accent-violet/50 text-xs font-semibold whitespace-nowrap transition-colors">
+                <button onclick="openSubmitModal()" class="btn-action-surface self-start sm:self-auto inline-flex items-center gap-2 px-4 py-2 rounded-xl text-txt-primary border border-graphite-border text-xs font-semibold whitespace-nowrap">
                     <i data-lucide="cloud-upload" class="w-4 h-4 text-accent-violet"></i>
                     <span>Suggest a Community APK</span>
                 </button>
@@ -532,20 +557,20 @@
                     <div class="pt-1">
                         <span class="block text-[11px] font-mono uppercase tracking-wider text-txt-disabled mb-2.5">Connect &amp; Community</span>
                         <div class="flex flex-nowrap items-center gap-1.5 sm:gap-2.5">
-                            <a href="https://seignoer.s.gy/youtube" target="_blank" rel="noopener" class="inline-flex flex-1 sm:flex-none justify-center whitespace-nowrap items-center gap-1.5 sm:gap-2 px-2 sm:px-3 py-2 rounded-xl bg-graphite-bg border border-graphite-border text-txt-secondary hover:text-[#FF0000] hover:border-[#FF0000]/50 active:text-[#FF0000] active:border-[#FF0000]/60 focus-visible:text-[#FF0000] focus-visible:border-[#FF0000]/60 transition-colors text-[11px] sm:text-xs font-medium" aria-label="YouTube">
+                            <a href="https://seignoer.s.gy/youtube" target="_blank" rel="noopener" class="inline-flex flex-1 sm:flex-none justify-center whitespace-nowrap items-center gap-1.5 sm:gap-2 px-2 sm:px-3 py-2 btn-social rounded-xl border border-graphite-border text-txt-secondary hover:text-[#FF0000] hover:border-[#FF0000]/50 focus-visible:text-[#FF0000] focus-visible:border-[#FF0000]/60 text-[11px] sm:text-xs font-medium" aria-label="YouTube">
                                 <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" viewBox="0 0 24 24" fill="#FF0000" aria-hidden="true" focusable="false"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
                                 <span>YouTube</span>
                             </a>
-                            <a href="https://seignoer.s.gy/discord" target="_blank" rel="noopener" class="inline-flex flex-1 sm:flex-none justify-center whitespace-nowrap items-center gap-1.5 sm:gap-2 px-2 sm:px-3 py-2 rounded-xl bg-graphite-bg border border-graphite-border text-txt-secondary hover:text-[#5865F2] hover:border-[#5865F2]/50 active:text-[#5865F2] active:border-[#5865F2]/60 focus-visible:text-[#5865F2] focus-visible:border-[#5865F2]/60 transition-colors text-[11px] sm:text-xs font-medium" aria-label="Discord">
+                            <a href="https://seignoer.s.gy/discord" target="_blank" rel="noopener" class="inline-flex flex-1 sm:flex-none justify-center whitespace-nowrap items-center gap-1.5 sm:gap-2 px-2 sm:px-3 py-2 btn-social rounded-xl border border-graphite-border text-txt-secondary hover:text-[#5865F2] hover:border-[#5865F2]/50 focus-visible:text-[#5865F2] focus-visible:border-[#5865F2]/60 text-[11px] sm:text-xs font-medium" aria-label="Discord">
                                 <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" viewBox="0 0 24 24" fill="#5865F2" aria-hidden="true" focusable="false"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>
                                 <span>Discord</span>
                             </a>
-                            <a href="https://seignoer.s.gy/telegram" target="_blank" rel="noopener" class="inline-flex flex-1 sm:flex-none justify-center whitespace-nowrap items-center gap-1.5 sm:gap-2 px-2 sm:px-3 py-2 rounded-xl bg-graphite-bg border border-graphite-border text-txt-secondary hover:text-[#26A5E4] hover:border-[#26A5E4]/50 active:text-[#26A5E4] active:border-[#26A5E4]/60 focus-visible:text-[#26A5E4] focus-visible:border-[#26A5E4]/60 transition-colors text-[11px] sm:text-xs font-medium" aria-label="Telegram">
+                            <a href="https://seignoer.s.gy/telegram" target="_blank" rel="noopener" class="inline-flex flex-1 sm:flex-none justify-center whitespace-nowrap items-center gap-1.5 sm:gap-2 px-2 sm:px-3 py-2 btn-social rounded-xl border border-graphite-border text-txt-secondary hover:text-[#26A5E4] hover:border-[#26A5E4]/50 focus-visible:text-[#26A5E4] focus-visible:border-[#26A5E4]/60 text-[11px] sm:text-xs font-medium" aria-label="Telegram">
                                 <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" viewBox="0 0 24 24" fill="#26A5E4" aria-hidden="true" focusable="false"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
                                 <span>Telegram</span>
                             </a>
-                            <a href="mailto:seignoer@gmail.com" class="group inline-flex flex-1 sm:flex-none justify-center whitespace-nowrap items-center gap-1.5 sm:gap-2 px-2 sm:px-3 py-2 rounded-xl bg-graphite-bg border border-graphite-border text-txt-secondary hover:text-yellow-300 hover:border-yellow-300/60 active:text-yellow-300 active:border-yellow-300/60 focus-visible:text-yellow-300 focus-visible:border-yellow-300/60 transition-colors text-[11px] sm:text-xs font-medium" aria-label="Support email">
-                                <i data-lucide="mail" class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0 text-txt-primary group-hover:text-yellow-300 group-active:text-yellow-300 group-focus-visible:text-yellow-300 transition-colors"></i>
+                            <a href="mailto:seignoer@gmail.com" class="group inline-flex flex-1 sm:flex-none justify-center whitespace-nowrap items-center gap-1.5 sm:gap-2 px-2 sm:px-3 py-2 btn-social rounded-xl border border-graphite-border text-txt-secondary hover:text-yellow-300 hover:border-yellow-300/60 focus-visible:text-yellow-300 focus-visible:border-yellow-300/60 text-[11px] sm:text-xs font-medium" aria-label="Support email">
+                                <i data-lucide="mail" class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0 text-txt-primary group-hover:text-yellow-300 group-focus-visible:text-yellow-300"></i>
                                 <span class="sm:hidden">Email</span><span class="hidden sm:inline">Support Email</span>
                             </a>
                         </div>
@@ -617,7 +642,7 @@
                         <p id="cl-app-meta" class="text-xs text-txt-secondary font-mono mt-0.5">A Seiglabs Project</p>
                     </div>
                 </div>
-                <button onclick="closeModal('changelog-modal')" aria-label="Close" class="p-2 rounded-xl bg-graphite-surface hover:bg-graphite-bg text-txt-secondary hover:text-txt-primary border border-graphite-border transition-colors">
+                <button onclick="closeModal('changelog-modal')" aria-label="Close" class="btn-action-surface p-2 rounded-xl text-txt-secondary hover:text-txt-primary border border-graphite-border">
                     <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
             </div>
@@ -631,8 +656,8 @@
             <div class="px-6 py-4 bg-graphite-bg/60 border-t border-graphite-border flex flex-wrap items-center justify-between gap-3">
                 <span class="text-xs text-txt-secondary font-mono break-all" id="cl-package-name">com.seignoer.gradience</span>
                 <div class="flex flex-wrap items-center gap-2">
-                    <button onclick="closeModal('changelog-modal')" class="px-4 py-2 rounded-xl bg-graphite-surface2 hover:bg-graphite-border text-txt-primary text-xs font-semibold transition-colors">Close</button>
-                    <button id="cl-download-btn" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-accent-blue hover:bg-accent-blue/90 text-txt-primary text-xs font-semibold transition-colors">
+                    <button onclick="closeModal('changelog-modal')" class="btn-action px-4 py-2 rounded-xl border border-graphite-border text-txt-primary text-xs font-semibold">Close</button>
+                    <button id="cl-download-btn" class="btn-action inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-graphite-border text-txt-primary text-xs font-semibold">
                         <i data-lucide="download" class="w-3.5 h-3.5"></i>
                         <span>Download Info</span>
                     </button>
@@ -649,7 +674,7 @@
                     <i data-lucide="cloud-download" class="w-5 h-5 text-accent-blue"></i>
                     <h3 class="font-bold text-base text-txt-primary">Official Download</h3>
                 </div>
-                <button onclick="closeModal('download-modal')" class="p-1.5 rounded-xl bg-graphite-surface text-txt-secondary hover:text-txt-primary border border-graphite-border" aria-label="Close">
+                <button onclick="closeModal('download-modal')" class="btn-action-surface p-1.5 rounded-xl text-txt-secondary hover:text-txt-primary border border-graphite-border" aria-label="Close">
                     <i data-lucide="x" class="w-4 h-4"></i>
                 </button>
             </div>
@@ -669,11 +694,11 @@
                     </p>
                 </div>
                 <div class="flex flex-wrap gap-2.5">
-                    <a href="mailto:gradienceapp@gmail.com?subject=Gradience%20release%20question" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-accent-blue hover:bg-accent-blue/90 text-txt-primary text-xs font-semibold transition-colors">
+                    <a href="mailto:gradienceapp@gmail.com?subject=Gradience%20release%20question" class="btn-action inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-graphite-border text-txt-primary text-xs font-semibold">
                         <i data-lucide="mail" class="w-3.5 h-3.5"></i>
                         <span>Contact Support</span>
                     </a>
-                    <button onclick="closeModal('download-modal')" class="px-4 py-2.5 rounded-xl bg-graphite-surface2 hover:bg-graphite-border text-txt-primary text-xs font-semibold transition-colors">Close</button>
+                    <button onclick="closeModal('download-modal')" class="btn-action px-4 py-2.5 rounded-xl border border-graphite-border text-txt-primary text-xs font-semibold">Close</button>
                 </div>
             </div>
         </div>
@@ -687,7 +712,7 @@
                     <i data-lucide="git-pull-request" class="w-5 h-5 text-accent-violet"></i>
                     <h3 class="font-bold text-base text-txt-primary">Suggest a Community APK</h3>
                 </div>
-                <button onclick="closeModal('submit-modal')" class="p-1.5 rounded-xl bg-graphite-surface text-txt-secondary hover:text-txt-primary border border-graphite-border" aria-label="Close">
+                <button onclick="closeModal('submit-modal')" class="btn-action-surface p-1.5 rounded-xl text-txt-secondary hover:text-txt-primary border border-graphite-border" aria-label="Close">
                     <i data-lucide="x" class="w-4 h-4"></i>
                 </button>
             </div>
@@ -695,11 +720,11 @@
                 <p>Community APKs are still being curated, and nothing has been published yet. Suggestions are not published automatically from this page.</p>
                 <p>To suggest an app, email me with its name, a link to its official source, the original author&rsquo;s name, and the basis on which it may be redistributed. Anything published here will credit its original author, include only apps that may legally be redistributed, and be scanned on VirusTotal first.</p>
                 <div class="flex flex-wrap gap-2.5 pt-1">
-                    <a href="mailto:gradienceapp@gmail.com?subject=Community%20APK%20suggestion" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-accent-violet hover:bg-accent-violet/90 text-txt-primary text-xs font-semibold transition-colors">
+                    <a href="mailto:gradienceapp@gmail.com?subject=Community%20APK%20suggestion" class="btn-action inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-graphite-border text-txt-primary text-xs font-semibold">
                         <i data-lucide="mail" class="w-3.5 h-3.5"></i>
                         <span>Email Your Suggestion</span>
                     </a>
-                    <button onclick="closeModal('submit-modal')" class="px-4 py-2.5 rounded-xl bg-graphite-surface2 hover:bg-graphite-border text-txt-primary text-xs font-semibold transition-colors">Close</button>
+                    <button onclick="closeModal('submit-modal')" class="btn-action px-4 py-2.5 rounded-xl border border-graphite-border text-txt-primary text-xs font-semibold">Close</button>
                 </div>
             </div>
         </div>
@@ -859,16 +884,16 @@
                    </span>`;
 
             const actionsHtml = isReleased
-                ? `<button type="button" onclick="openChangelogModal('${app.id}')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-graphite-bg hover:bg-graphite-border/60 text-txt-secondary hover:text-txt-primary border border-graphite-border text-xs font-semibold transition-colors">
+                ? `<button type="button" onclick="openChangelogModal('${app.id}')" class="btn-action inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-txt-secondary hover:text-txt-primary border border-graphite-border text-xs font-semibold">
                         <i data-lucide="file-clock" class="w-3.5 h-3.5 text-accent-violet"></i>
                         <span>Changelog</span>
                     </button>
-                    <button type="button" onclick="openDownloadModal('${app.id}')" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-accent-blue hover:bg-accent-blue/90 text-txt-primary text-xs font-semibold shadow-sm transition-all">
+                    <button type="button" onclick="openDownloadModal('${app.id}')" class="btn-action inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-graphite-border text-txt-primary text-xs font-semibold shadow-sm">
                         <i data-lucide="download" class="w-3.5 h-3.5"></i>
                         <span>Download Info</span>
                     </button>`
                 : `<span class="text-xs text-txt-secondary">Official page coming soon</span>
-                    <button type="button" disabled class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-graphite-surface2 text-txt-disabled border border-graphite-border text-xs font-semibold cursor-not-allowed">
+                    <button type="button" disabled class="btn-disabled inline-flex items-center gap-2 px-4 py-2 rounded-xl text-txt-disabled border border-graphite-border text-xs font-semibold cursor-not-allowed">
                         <i data-lucide="hourglass" class="w-3.5 h-3.5"></i>
                         <span>Coming Soon</span>
                     </button>`;
@@ -893,7 +918,7 @@
 
                         <div class="flex flex-wrap items-center gap-2 mt-4">
                             ${badgeHtml}
-                            <button type="button" onclick="setCategoryFilter('${app.category}')" class="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-graphite-bg hover:border-accent-blue text-txt-secondary hover:text-txt-primary border border-graphite-border transition-colors">${app.category}</button>
+                            <button type="button" onclick="setCategoryFilter('${app.category}')" class="btn-action font-mono text-[11px] px-2.5 py-0.5 rounded-full text-txt-secondary hover:text-txt-primary border border-graphite-border">${app.category}</button>
                             <span class="font-mono text-[11px] text-txt-secondary ml-auto">${app.metaLabel}</span>
                         </div>
 
@@ -928,8 +953,8 @@
                     <div class="pt-4 border-t border-graphite-border/80 flex items-center justify-between gap-3">
                         <span class="font-mono text-xs text-txt-disabled">${post.date}</span>
                         <!-- Read article button -->
-                        <button type="button" disabled class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-graphite-bg hover:bg-accent-violet text-txt-primary hover:text-txt-primary border border-graphite-border hover:border-accent-violet text-xs font-semibold shadow-sm transition-all">
-                            <i data-lucide="book-open" class="w-3.5 h-3.5 text-accent-violet group-hover:text-txt-primary transition-colors"></i>
+                        <button type="button" disabled class="btn-disabled inline-flex items-center gap-2 px-4 py-2 rounded-xl text-txt-disabled border border-graphite-border text-xs font-semibold shadow-sm cursor-not-allowed">
+                            <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
                             <span>Read Article</span>
                         </button>
                     </div>
@@ -944,10 +969,10 @@
             container.innerHTML = categoryList.map(cat => {
                 const isActive = currentCategory === cat.id;
                 const activeClasses = isActive
-                    ? 'bg-accent-violet text-txt-primary border-accent-violet font-semibold'
-                    : 'bg-graphite-bg text-txt-secondary border-graphite-border hover:text-txt-primary hover:border-accent-blue/50';
+                    ? 'btn-selected border-transparent font-semibold'
+                    : 'btn-action text-txt-secondary border-graphite-border hover:text-txt-primary';
                 return `
-                    <button type="button" onclick="setCategoryFilter('${cat.id}')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs border transition-all ${activeClasses}">
+                    <button type="button" onclick="setCategoryFilter('${cat.id}')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs border ${activeClasses}">
                         <i data-lucide="${cat.icon}" class="w-3 h-3"></i>
                         <span>${cat.label}</span>
                     </button>
@@ -1088,10 +1113,10 @@
             let pageNumbersHtml = '';
             for (let i = 1; i <= totalPages; i++) {
                 const activeClass = i === currentPostPage
-                    ? 'bg-accent-blue text-txt-primary border-accent-blue font-bold shadow-glow-blue'
-                    : 'bg-graphite-surface hover:bg-graphite-surface2 text-txt-secondary hover:text-txt-primary border-graphite-border font-mono';
+                    ? 'btn-selected border-transparent font-bold'
+                    : 'btn-action-surface text-txt-secondary hover:text-txt-primary border-graphite-border font-mono';
                 pageNumbersHtml += `
-                    <button type="button" onclick="goToPostPage(${i})" class="w-9 h-9 rounded-xl border text-xs transition-all ${activeClass}">
+                    <button type="button" onclick="goToPostPage(${i})" class="w-9 h-9 rounded-xl border text-xs ${activeClass}">
                         ${i}
                     </button>
                 `;
@@ -1099,7 +1124,7 @@
 
             paginationContainer.innerHTML = `
                 <!-- Newer posts button -->
-                <button type="button" onclick="goToPostPage(${currentPostPage - 1})" ${isFirstPage ? 'disabled' : ''} class="inline-flex items-center gap-2 px-4 py-2 rounded-xl border text-xs font-semibold transition-all ${isFirstPage ? 'bg-graphite-surface/40 border-graphite-border/50 text-txt-disabled cursor-not-allowed' : 'bg-graphite-surface hover:bg-graphite-surface2 border-graphite-border text-txt-primary hover:border-accent-blue'}">
+                <button type="button" onclick="goToPostPage(${currentPostPage - 1})" ${isFirstPage ? 'disabled' : ''} class="inline-flex items-center gap-2 px-4 py-2 rounded-xl border text-xs font-semibold ${isFirstPage ? 'btn-disabled border-graphite-border/50 text-txt-disabled cursor-not-allowed' : 'btn-action-surface border-graphite-border text-txt-primary'}">
                     <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
                     <span>Newer Posts</span>
                 </button>
@@ -1110,7 +1135,7 @@
                 </div>
 
                 <!-- Older posts button -->
-                <button type="button" onclick="goToPostPage(${currentPostPage + 1})" ${isLastPage ? 'disabled' : ''} class="inline-flex items-center gap-2 px-4 py-2 rounded-xl border text-xs font-semibold transition-all ${isLastPage ? 'bg-graphite-surface/40 border-graphite-border/50 text-txt-disabled cursor-not-allowed' : 'bg-graphite-surface hover:bg-graphite-surface2 border-graphite-border text-txt-primary hover:border-accent-blue'}">
+                <button type="button" onclick="goToPostPage(${currentPostPage + 1})" ${isLastPage ? 'disabled' : ''} class="inline-flex items-center gap-2 px-4 py-2 rounded-xl border text-xs font-semibold ${isLastPage ? 'btn-disabled border-graphite-border/50 text-txt-disabled cursor-not-allowed' : 'btn-action-surface border-graphite-border text-txt-primary'}">
                     <span>Older Posts</span>
                     <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
                 </button>
@@ -1145,9 +1170,9 @@
         function syncSourcePills() {
             document.querySelectorAll('.src-pill').forEach(btn => {
                 if (btn.dataset.src === currentSourceFilter) {
-                    btn.className = 'src-pill active px-3.5 py-1.5 rounded-full text-xs font-semibold bg-accent-blue text-txt-primary transition-all whitespace-nowrap';
+                    btn.className = 'src-pill active btn-selected px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap';
                 } else {
-                    btn.className = 'src-pill px-3.5 py-1.5 rounded-full text-xs font-medium bg-graphite-surface text-txt-secondary border border-graphite-border hover:text-txt-primary hover:bg-graphite-surface2 transition-all whitespace-nowrap';
+                    btn.className = 'src-pill btn-action-surface px-3.5 py-1.5 rounded-full text-xs font-medium text-txt-secondary border border-graphite-border hover:text-txt-primary whitespace-nowrap';
                 }
             });
         }
@@ -1217,8 +1242,10 @@
             
             if (val.length > 0) {
                 clearSearchBtn.classList.remove('hidden');
+                clearSearchBtn.classList.add('flex');
             } else {
                 clearSearchBtn.classList.add('hidden');
+                clearSearchBtn.classList.remove('flex');
             }
             renderAll();
         }
