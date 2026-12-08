@@ -123,6 +123,19 @@
         .btn-social:active {
             color: #F2F3F5 !important;
         }
+        .btn-changelog {
+            background: #101216;
+        }
+        .btn-changelog:hover {
+            background: #1A1D23;
+        }
+        .btn-changelog:active {
+            background: linear-gradient(90deg, #4388FF, #7C4DFF);
+            color: #F2F3F5;
+        }
+        .btn-changelog:active * {
+            color: #F2F3F5 !important;
+        }
         .btn-cta, .btn-selected {
             background: linear-gradient(90deg, #4388FF, #7C4DFF);
             color: #F2F3F5;
@@ -191,8 +204,8 @@
                 <nav class="hidden lg:flex items-center gap-1">
                     <a href="#home" class="btn-menu px-3.5 py-2 rounded-full text-sm font-medium text-txt-primary">Home</a>
                     <a href="#my-releases" class="btn-menu px-3.5 py-2 rounded-full text-sm font-medium text-txt-secondary hover:text-txt-primary">My Releases</a>
-                    <a href="#community-apks" class="btn-menu px-3.5 py-2 rounded-full text-sm font-medium text-txt-secondary hover:text-txt-primary">Community APKs</a>
-                    <a href="#posts" class="btn-menu px-3.5 py-2 rounded-full text-sm font-medium text-txt-secondary hover:text-txt-primary">Posts</a>
+                    <a href="#community-apks" class="btn-menu px-3.5 py-2 rounded-full text-sm font-medium text-txt-secondary hover:text-txt-primary">Community Builds</a>
+                    <a href="#posts" class="btn-menu px-3.5 py-2 rounded-full text-sm font-medium text-txt-secondary hover:text-txt-primary">Articles</a>
 
                     <!-- Interactive Dropdown: Resources -->
                     <div class="relative" id="dropdown-resources-wrapper">
@@ -258,8 +271,8 @@
             <div class="grid grid-cols-2 gap-2">
                 <a href="#home" onclick="toggleMobileMenu()" class="btn-action px-3 py-2.5 rounded-xl text-sm font-medium text-txt-primary border border-graphite-border">Home</a>
                 <a href="#my-releases" onclick="toggleMobileMenu()" class="btn-action px-3 py-2.5 rounded-xl text-sm font-medium text-txt-primary border border-graphite-border">My Releases</a>
-                <a href="#community-apks" onclick="toggleMobileMenu()" class="btn-action px-3 py-2.5 rounded-xl text-sm font-medium text-txt-primary border border-graphite-border">Community APKs</a>
-                <a href="#posts" onclick="toggleMobileMenu()" class="btn-action px-3 py-2.5 rounded-xl text-sm font-medium text-txt-primary border border-graphite-border">Posts & Notes</a>
+                <a href="#community-apks" onclick="toggleMobileMenu()" class="btn-action px-3 py-2.5 rounded-xl text-sm font-medium text-txt-primary border border-graphite-border">Community Builds</a>
+                <a href="#posts" onclick="toggleMobileMenu()" class="btn-action px-3 py-2.5 rounded-xl text-sm font-medium text-txt-primary border border-graphite-border">Articles</a>
             </div>
             <div class="pt-2 border-t border-graphite-border flex items-center justify-between">
                 <span class="text-xs text-txt-secondary">Have a community APK to suggest?</span>
@@ -322,7 +335,7 @@
                         </div>
                         <div class="px-4 py-2 rounded-xl bg-graphite-bg/70 border border-graphite-border/60">
                             <div class="font-mono text-lg sm:text-xl font-bold text-accent-violet" id="stat-community">0</div>
-                            <div class="text-xs text-txt-secondary">Community APKs</div>
+                            <div class="text-xs text-txt-secondary">Community</div>
                         </div>
                         <div class="px-4 py-2 rounded-xl bg-graphite-bg/70 border border-graphite-border/60">
                             <div class="font-mono text-lg sm:text-xl font-bold text-accent-blue" id="stat-posts">0</div>
@@ -389,9 +402,9 @@
                 <div>
                     <div class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-accent-violet mb-2">
                         <i data-lucide="git-pull-request" class="w-4 h-4"></i>
-                        <span>Curated Picks</span>
+                        <span>APKs Releases by Community</span>
                     </div>
-                    <h2 class="text-2xl sm:text-3xl font-bold text-txt-primary tracking-tight">Community APKs</h2>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-txt-primary tracking-tight">Community Builds</h2>
                     <p class="text-sm text-txt-secondary mt-1">No community APKs have been published here yet. Every future listing will credit its original author, include only apps that may legally be redistributed, and pass a VirusTotal scan before it goes live.</p>
                 </div>
                 <button onclick="openSubmitModal()" class="btn-action-surface self-start sm:self-auto inline-flex items-center gap-2 px-4 py-2 rounded-xl text-txt-primary border border-graphite-border text-xs font-semibold whitespace-nowrap">
@@ -417,9 +430,9 @@
                 <div>
                     <div class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-accent-blue mb-2">
                         <i data-lucide="book-open" class="w-4 h-4"></i>
-                        <span>Devlog &amp; Engineering Notes</span>
+                        <span>Devlogs</span>
                     </div>
-                    <h2 class="text-2xl sm:text-3xl font-bold text-txt-primary tracking-tight">Posts &amp; Notes</h2>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-txt-primary tracking-tight">Articles</h2>
                     <p class="text-sm text-txt-secondary mt-1">The first article is in the works. Nothing has been published in this section yet.</p>
                 </div>
                 <div id="posts-page-wrap" class="hidden font-mono text-xs text-txt-secondary bg-graphite-surface px-3 py-1.5 rounded-xl border border-graphite-border">
@@ -653,7 +666,7 @@
                 name: 'Gradience',
                 package: 'com.seignoer.gradience',
                 version: 'v0.8.6',
-                tags: ['Android-Apps', 'Design & Creativity'],
+                tags: ['android-apps', 'design'],
                 author: 'Seignoer',
                 iconBg: 'from-accent-blue to-accent-violet',
                 iconName: 'palette',
@@ -707,7 +720,7 @@
                 name: 'CPK Forge',
                 package: 'Official details to come',
                 version: 'Coming Soon',
-                tags: ['Android-Apps', 'Extractor & Archive'],
+                tags: ['android-apps', 'cpk-extractor'],
                 author: 'Seignoer',
                 iconBg: 'from-graphite-surface2 to-graphite-border',
                 iconName: 'archive',
@@ -722,7 +735,7 @@
                 name: 'CodeSpeak',
                 package: 'Official details to come',
                 version: 'Coming Soon',
-                tags: ['Android-Apps', 'Translator'],
+                tags: ['android-apps', 'translator'],
                 author: 'Seignoer',
                 iconBg: 'from-graphite-surface2 to-graphite-border',
                 iconName: 'languages',
@@ -737,7 +750,7 @@
                 name: 'My Bustanul Muhibbin',
                 package: 'Official details to come',
                 version: 'Coming Soon',
-                tags: ['Android-Apps', 'Lyrics & Islamic'],
+                tags: ['android-apps', 'sholawat'],
                 author: 'Seignoer',
                 iconBg: 'from-graphite-surface2 to-graphite-border',
                 iconName: 'music',
@@ -780,11 +793,11 @@
             ).join('');
 
             const actionsHtml = isReleased
-                ? `<button type="button" onclick="openChangelogModal('${app.id}')" class="btn-action inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-txt-secondary hover:text-txt-primary border border-graphite-border text-xs font-semibold">
+                ? `<button type="button" onclick="openChangelogModal('${app.id}')" class="btn-changelog inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-txt-secondary hover:text-txt-primary border border-graphite-border text-xs font-semibold">
                         <i data-lucide="file-clock" class="w-3.5 h-3.5 text-accent-violet"></i>
                         <span>Changelog</span>
                     </button>
-                    <button type="button" onclick="openDownloadModal('${app.id}')" class="btn-action inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-graphite-border text-txt-primary text-xs font-semibold shadow-sm">
+                    <button type="button" onclick="openDownloadModal('${app.id}')" class="btn-cta inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold shadow-sm">
                         <i data-lucide="download" class="w-3.5 h-3.5"></i>
                         <span>Download Info</span>
                     </button>`
@@ -809,11 +822,10 @@
                                             ${officialChipHtml}
                                         </h3>
                                     </div>
+                                    <p class="font-mono text-[11px] sm:text-xs text-txt-disabled mt-1 break-words">${app.package}</p>
                                 </div>
                             </div>
                         </div>
-
-                        <p class="font-mono text-[11px] sm:text-xs text-txt-disabled mt-3 break-words">${app.package} <span aria-hidden="true">|</span> ${app.metaLabel}</p>
 
                         <div class="flex flex-wrap items-center gap-2 mt-3">
                             ${tagsHtml}
