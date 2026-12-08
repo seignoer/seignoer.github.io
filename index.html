@@ -102,6 +102,30 @@
             transform: translateY(-2px);
         }
 
+        /* Gradience button states: idle solid, gradient only while pressed */
+        .btn-gradience {
+            background: #23262E;
+            color: #F2F3F5;
+        }
+        .btn-gradience:hover {
+            background: #2C2F38;
+        }
+        .btn-gradience:active {
+            background: linear-gradient(90deg, #4388FF, #7C4DFF);
+            color: #F2F3F5;
+        }
+        .btn-donate {
+            background: #F5A623;
+            color: #101216;
+        }
+        .btn-donate:hover {
+            background: #F7B84B;
+        }
+        .btn-donate:active {
+            background: linear-gradient(90deg, #4388FF, #7C4DFF);
+            color: #F2F3F5;
+        }
+
         /* Modal backdrop transition */
         .modal-backdrop {
             backdrop-filter: blur(8px);
@@ -538,7 +562,7 @@
                         <p class="text-xs text-txt-secondary leading-relaxed">
                             If you enjoy my work and find my projects useful, consider supporting the development. Your contributions help to keep these projects alive and future releases coming.
                         </p>
-                        <a href="https://seignoer.s.gy/" target="_blank" rel="noopener" class="w-full inline-flex items-center justify-center gap-2.5 px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#FFDD00] to-[#FBB03B] hover:opacity-95 text-[#101216] font-bold text-xs sm:text-sm shadow-md transition-all">
+                        <a href="https://seignoer.s.gy/" target="_blank" rel="noopener" class="btn-donate w-full inline-flex items-center justify-center gap-2.5 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm shadow-md">
                             <!-- Buy Me a Coffee Cup SVG -->
                             <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="M17 8h1a4 4 0 1 1 0 8h-1"/>
@@ -559,7 +583,7 @@
             </div>
 
             <div class="pt-6 flex flex-col items-center text-center gap-1.5 text-xs text-txt-secondary">
-                <p>&copy; <span id="copyright-year">2026</span> <span class="uppercase tracking-[0.18em]">seignoer.github.io</span></p>
+                <p>&copy; <span id="copyright-year">2026</span> <span class="uppercase">seignoer.github.io</span></p>
                 <p>A Seiglabs Project. Designed &amp; Developed by Seignoer</p>
                 <p class="font-mono inline-flex items-center gap-1.5 mt-1" title="Visitor counter">
                     <i data-lucide="eye" class="w-3.5 h-3.5 text-accent-blue"></i>
@@ -572,7 +596,7 @@
 
     <!-- Back to top -->
     <button id="back-to-top" type="button" aria-label="Back to top" title="Back to top"
-        class="fixed bottom-5 right-5 z-40 w-11 h-11 rounded-full bg-gradient-to-br from-accent-blue to-accent-violet text-txt-primary shadow-glow-blue border border-txt-primary/10 flex items-center justify-center opacity-0 pointer-events-none translate-y-3 transition-all duration-300 hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue">
+        class="btn-gradience fixed bottom-5 right-5 z-40 w-11 h-11 rounded-full shadow-material-2 border border-txt-primary/10 flex items-center justify-center opacity-0 pointer-events-none translate-y-3 transition-[opacity,transform] duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue">
         <i data-lucide="rocket" class="w-5 h-5"></i>
     </button>
 
