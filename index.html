@@ -567,15 +567,15 @@
                 <div class="p-4 rounded-2xl bg-graphite-bg border border-graphite-border space-y-2.5 text-sm text-txt-secondary leading-relaxed">
                     <p class="flex items-start gap-2.5">
                         <i data-lucide="hourglass" class="w-4 h-4 text-accent-violet shrink-0 mt-0.5"></i>
-                        <span><strong class="text-txt-primary">The final official APK is still being prepared.</strong> The download link and its genuine SHA-256 checksum will be published on Gradience&rsquo;s official release page as soon as the final build is ready. We do not post placeholder links or hashes.</span>
+                        <span id="dl-note-main"><strong class="text-txt-primary">The final official APK is still being prepared.</strong> The download link and its genuine SHA-256 checksum will be published on Gradience&rsquo;s official release page as soon as the final build is ready. We do not post placeholder links or hashes.</span>
                     </p>
                     <p class="flex items-start gap-2.5">
                         <i data-lucide="shield-check" class="w-4 h-4 text-accent-blue shrink-0 mt-0.5"></i>
-                        <span>Gradience verifies its official release signature every time it starts. Modified or re-signed builds are blocked as unofficial, so please download only from this official site.</span>
+                        <span id="dl-note-extra">Gradience verifies its official release signature every time it starts. Modified or re-signed builds are blocked as unofficial, so please download only from this official site.</span>
                     </p>
                 </div>
                 <div class="flex flex-wrap gap-2.5">
-                    <a href="mailto:gradienceapp@gmail.com?subject=Gradience%20release%20question" class="btn-action inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-graphite-border text-txt-primary text-xs font-semibold">
+                    <a id="dl-contact" href="mailto:gradienceapp@gmail.com?subject=Gradience%20release%20question" class="btn-action inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-graphite-border text-txt-primary text-xs font-semibold">
                         <i data-lucide="mail" class="w-3.5 h-3.5"></i>
                         <span>Contact Support</span>
                     </a>
@@ -631,6 +631,9 @@
                 iconBg: 'from-accent-blue to-accent-violet',
                 iconName: 'palette',
                 metaLabel: '4.71 MB • 8 Dec 2026',
+                supportEmail: 'gradienceapp@gmail.com',
+                downloadNote: '<strong class="text-txt-primary">The final official APK is still being prepared.</strong> The download link and its genuine SHA-256 checksum will be published on Gradience\u2019s official release page as soon as the final build is ready. We do not post placeholder links or hashes.',
+                downloadExtra: 'Gradience verifies its official release signature every time it starts. Modified or re-signed builds are blocked as unofficial, so please download only from this official site.',
                 description: 'Where Colors Meet Brilliance. A creative graphics editor for Android: design graphics and illustrations, edit and retouch photos, and remove backgrounds with layers, brushes, text, masks, gradients, and effects. Every feature is free, with no ads and no premium lock.',
                 changelog: [
                     {
@@ -676,17 +679,67 @@
             {
                 id: 'my-bustanul-muhibbin',
                 type: 'my',
-                status: 'coming-soon',
+                status: 'released',
                 name: 'My Bustanul Muhibbin',
-                package: 'Official details to come',
-                version: 'Coming Soon',
+                package: 'com.seignoer.bustanulmuhibbin',
+                version: 'v1.0.0',
                 tags: ['android-apps', 'sholawat'],
                 author: 'Seignoer',
-                iconBg: 'from-graphite-surface2 to-graphite-border',
-                iconName: 'music',
-                metaLabel: 'In development',
-                description: 'My Bustanul Muhibbin is an upcoming Lyrics & Islamic app from Seignoer, currently in development. Official details will be announced here when it is ready for release.',
-                changelog: []
+                iconBg: 'from-emerald-600 to-teal-500',
+                iconName: 'book-open',
+                metaLabel: 'Official release',
+                description: 'A companion for reading Maulid and sholawat in the majelis: Ad-Diba\u2019i, Simthud Duror, and Al-Barzanji in full Arabic text, with Continue Reading, Hijri dates, and automatic Selapanan schedules with reminders.',
+                downloadNote: '<strong class="text-txt-primary">The official APK is still being prepared for publication here.</strong> The download link and its genuine SHA-256 checksum will be published on this site as soon as the final build is ready. We do not post placeholder links or hashes.',
+                changelog: [
+                    { title: 'v1.0.0 — Official Release', icon: 'sparkles', color: 'text-emerald-400', items: [
+                        'The first official release of My Bustanul Muhibbin',
+                        'Fixed the splash screen so it loads to 100% and then opens Home automatically',
+                        'Improved overall stability and reading comfort in the majelis'
+                    ]},
+                    { title: 'v0.9.0', icon: 'wrench', color: 'text-accent-blue', items: [
+                        'Fixed the Exit App confirmation popup button being clipped when pressed',
+                        'Fixed back navigation from Continue Reading to the related reading list',
+                        'Fixed auto-sizing for long verse text so it stays on one line'
+                    ]},
+                    { title: 'v0.8.0', icon: 'bell', color: 'text-accent-violet', items: [
+                        'Fixed the notification toggle so reminders truly turn off when disabled',
+                        'Fixed the About and Settings scroll areas overlapping the header',
+                        'Fixed system back navigation returning to the previous screen'
+                    ]},
+                    { title: 'v0.7.0', icon: 'calendar-days', color: 'text-accent-blue', items: [
+                        'Fixed Hijri date and pasaran day calculations on Home',
+                        'Improved reading-list search while the keyboard is open',
+                        'Tidied the search box and category chips across all lists'
+                    ]},
+                    { title: 'v0.6.0', icon: 'layout-template', color: 'text-accent-violet', items: [
+                        'Revised page layouts for a consistent UI',
+                        'Reading pages now use full Arabic text for comfortable reading in the majelis',
+                        'Fixed kasrah placement on Arabic thuluth titles'
+                    ]},
+                    { title: 'v0.5.0', icon: 'bell-ring', color: 'text-emerald-400', items: [
+                        'Simplified the app fonts',
+                        'Updated the Selapanan Reminder with custom notification audio',
+                        'Updated the Donate button'
+                    ]},
+                    { title: 'v0.4.0', icon: 'home', color: 'text-accent-blue', items: [
+                        'Updated the Home interface',
+                        'Home header now adapts to the time of day (morning, afternoon, night)',
+                        'Updated the app logo'
+                    ]},
+                    { title: 'v0.3.0', icon: 'sun', color: 'text-accent-violet', items: [
+                        'Added a Keep Screen On option while reading lyrics',
+                        'Added About, Privacy Policy, and Terms of Service pages'
+                    ]},
+                    { title: 'v0.2.0', icon: 'book-open', color: 'text-emerald-400', items: [
+                        'Added Mutiara Qur\u2019an (selected short verses) on Home',
+                        'Added Continue Reading to reopen the last reading'
+                    ]},
+                    { title: 'v0.1.0', icon: 'moon-star', color: 'text-accent-blue', items: [
+                        'Added Maulid readings: Ad-Diba\u2019i, Simthud Duror, and Al-Barzanji',
+                        'Added text size and line spacing settings',
+                        'Added automatic Selapanan schedules with countdown, upcoming dates, and notification reminders'
+                    ]}
+                ]
             }
         ];
 
@@ -747,7 +800,7 @@
                                 </div>
                                 <div class="min-w-0">
                                     <div class="flex items-center gap-1.5 sm:gap-2">
-                                        <h3 class="flex flex-nowrap items-center gap-1.5 sm:gap-2">${titleHtml}
+                                        <h3 class="flex flex-wrap items-center gap-1.5 sm:gap-2">${titleHtml}
                                             <span class="font-mono text-[11px] sm:text-xs font-semibold px-1.5 sm:px-2 py-0.5 rounded-md bg-graphite-bg text-accent-blue border border-graphite-border whitespace-nowrap shrink-0">${app.version}</span>
                                             ${officialChipHtml}
                                         </h3>
@@ -1079,6 +1132,13 @@
 
             document.getElementById('dl-app-name').textContent = app.name;
             document.getElementById('dl-app-version').textContent = app.version;
+            document.getElementById('dl-note-main').innerHTML = app.downloadNote || '';
+            const extra = document.getElementById('dl-note-extra');
+            extra.textContent = app.downloadExtra || '';
+            extra.closest('p').classList.toggle('hidden', !app.downloadExtra);
+            const contact = document.getElementById('dl-contact');
+            contact.classList.toggle('hidden', !app.supportEmail);
+            if (app.supportEmail) contact.href = 'mailto:' + app.supportEmail + '?subject=' + encodeURIComponent(app.name + ' release question');
             document.getElementById('download-modal').classList.remove('hidden');
             window.lucide && lucide.createIcons();
         }
