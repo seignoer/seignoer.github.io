@@ -780,6 +780,9 @@
         let currentSourceFilter = 'all'; // 'all' | 'my' | 'community'
         let currentSearch = '';
         let currentPostPage = 1;
+        let currentCommunityPage = 1;
+        const COMMUNITY_PER_PAGE = 4;
+        function goToCommunityPage(n){ currentCommunityPage = n; renderAll(); document.getElementById('community-apks').scrollIntoView({behavior:'smooth'}); }
         const POSTS_PER_PAGE = 3;
 
 
@@ -929,8 +932,22 @@
                 : `<div class="col-span-full p-8 rounded-3xl bg-graphite-surface border border-graphite-border text-center text-sm text-txt-secondary">No apps match your search yet. Clear your search to see everything.</div>`;
 
             const hasCommunityData = apksData.some(a => a.type === 'community');
+            const comTotalPages = Math.max(1, Math.ceil(communityReleases.length / COMMUNITY_PER_PAGE));
+            if (currentCommunityPage > comTotalPages) currentCommunityPage = comTotalPages;
+            const comPageItems = communityReleases.slice((currentCommunityPage - 1) * COMMUNITY_PER_PAGE, currentCommunityPage * COMMUNITY_PER_PAGE);
+            const comPag = document.getElementById('community-pagination');
+            if (comPag) {
+                if (comTotalPages > 1) {
+                    let nums = '';
+                    for (let i = 1; i <= comTotalPages; i++) {
+                        nums += `<button type="button" onclick="goToCommunityPage(${i})" class="w-9 h-9 rounded-xl border text-xs font-semibold ${i === currentCommunityPage ? 'btn-cta border-transparent' : 'btn-action-surface border-graphite-border text-txt-primary'}">${i}</button>`;
+                    }
+                    comPag.innerHTML = `<span class="font-mono text-xs text-txt-secondary">Page ${currentCommunityPage} of ${comTotalPages}</span><div class="flex items-center gap-2"><button type="button" onclick="goToCommunityPage(${currentCommunityPage - 1})" ${currentCommunityPage === 1 ? 'disabled' : ''} class="px-4 py-2 rounded-xl border text-xs font-semibold ${currentCommunityPage === 1 ? 'btn-disabled border-graphite-border/50 text-txt-disabled cursor-not-allowed' : 'btn-action-surface border-graphite-border text-txt-primary'}">Prev</button>${nums}<button type="button" onclick="goToCommunityPage(${currentCommunityPage + 1})" ${currentCommunityPage === comTotalPages ? 'disabled' : ''} class="px-4 py-2 rounded-xl border text-xs font-semibold ${currentCommunityPage === comTotalPages ? 'btn-disabled border-graphite-border/50 text-txt-disabled cursor-not-allowed' : 'btn-action-surface border-graphite-border text-txt-primary'}">Next</button></div>`;
+                    comPag.classList.remove('hidden');
+                } else { comPag.innerHTML = ''; comPag.classList.add('hidden'); }
+            }
             comGrid.innerHTML = communityReleases.length
-                ? communityReleases.map(createApkCard).join('')
+                ? comPageItems.map(createApkCard).join('')
                 : `<div class="col-span-full p-8 sm:p-10 rounded-3xl bg-graphite-surface border border-dashed border-graphite-border text-center">
                         <div class="w-12 h-12 mx-auto mb-4 rounded-2xl bg-accent-violet/15 border border-accent-violet/30 flex items-center justify-center text-accent-violet">
                             <i data-lucide="users" class="w-6 h-6"></i>
