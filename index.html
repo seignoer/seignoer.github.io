@@ -278,9 +278,12 @@
                             <i data-lucide="download" class="w-4 h-4"></i>
                             <span>Explore My Releases</span>
                         </a>
-                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-                    <section id="my-releases" class="scroll-mt-32 sm:scroll-mt-36 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        <section id="my-releases" class="scroll-mt-32 sm:scroll-mt-36 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
             <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
                 <div>
                     <div class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-accent-blue mb-2">
@@ -774,7 +777,7 @@
             // Real stats, counted from the data: My Releases (including the
             // apps still in development), published Community APKs, and
             // published Articles.
-            document.getElementById('stat-my-releases').textContent = apksData.filter(a => a.type === 'my').length;
+            
             
             
 
