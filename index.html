@@ -823,10 +823,10 @@
                                     <div class="flex items-center gap-1.5 sm:gap-2">
                                         <h3 class="flex flex-wrap items-center gap-1.5 sm:gap-2">${titleHtml}
                                             <span class="font-mono text-[11px] sm:text-xs font-semibold px-1.5 sm:px-2 py-0.5 rounded-md bg-graphite-bg text-accent-blue border border-graphite-border whitespace-nowrap shrink-0">${app.version}</span>
-                                            ${officialChipHtml}
+                                            ${officialChipHtml}${app.type === 'community' ? `<span class="inline-flex items-center gap-1 font-mono text-[10px] sm:text-[11px] px-2 sm:px-2.5 py-[3px] rounded-full bg-accent-violet/15 leading-none text-accent-violet border border-accent-violet/30 whitespace-nowrap shrink-0"><i data-lucide="user-check" class="w-3 h-3"></i><span class="leading-none">${app.author}</span></span>` : ''}
                                         </h3>
                                     </div>
-                                    <p class="font-mono text-[11px] sm:text-xs text-txt-disabled mt-1 break-words">${app.package}</p>${app.type === 'community' ? `<p class="text-[11px] sm:text-xs text-txt-secondary mt-0.5">by <span class="font-semibold text-txt-primary">${app.author}</span></p>` : ''}
+                                    <p class="font-mono text-[11px] sm:text-xs text-txt-disabled mt-1 break-words">${app.package}</p>
                                 </div>
                             </div>
                         </div>
