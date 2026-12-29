@@ -562,7 +562,7 @@
             <div class="p-6 space-y-4">
                 <div class="flex items-center justify-between gap-3">
                     <span id="dl-app-name" class="font-bold text-lg text-txt-primary">Gradience</span>
-                    <span id="dl-app-version" class="font-mono text-xs px-2.5 py-1 rounded-full bg-accent-blue/15 text-accent-blue border border-accent-blue/30">v0.8.6</span>
+                    <span class="flex gap-1.5"><span id="dl-app-version" class="font-mono text-xs px-2.5 py-1 rounded-full bg-accent-blue/15 text-accent-blue border border-accent-blue/30">v0.8.6</span><span id="dl-official" class="hidden text-xs font-semibold px-2.5 py-1 rounded-full text-amber-400 bg-amber-400/10 border border-amber-400/30">✓ Official</span></span>
                 </div>
                 <div class="p-4 rounded-2xl bg-graphite-bg border border-graphite-border space-y-2.5 text-sm text-txt-secondary leading-relaxed">
                     <p class="flex items-start gap-2.5">
@@ -692,7 +692,7 @@
                 description: 'Aplikasi pendamping majelis sholawat untuk memudahkan jamaah mengakses dan mengikuti bacaan majelis di mana pun dan kapan pun: kumpulan sholawat pilihan, Maulid Ad-Diba\u2019i, Simthud Duror, dan Al-Barzanji, Jadwal Selapanan beserta pengingat, dan Mutiara Qur\u2019an.',
                 supportEmail: 'majlisbustanulmuhibbin@gmail.com',
                 downloadUrl: 'https://github.com/seignoer/seignoer.github.io/releases/download/my-bustanul-muhibbin-v1.0.0/MyBustanulMuhibbin-1.0.0.apk',
-                downloadNote: '<strong class="text-txt-primary">APK resmi My Bustanul Muhibbin sudah tersedia.</strong><br>Size: 3.11 MB<br><span class="font-mono text-[11px] break-all">SHA-256: 0104dea649d152f0df3b55672e97b032a52d92eb7eee12aaa4a91d4e1de607b1</span>',
+                downloadNote: '<strong class="text-txt-primary">APK resmi My Bustanul Muhibbin sudah tersedia.</strong><span class="flex flex-wrap gap-1.5 mt-2.5"><span class="text-xs px-2.5 py-1 rounded-full border border-graphite-border text-txt-secondary">Size <strong class="text-txt-primary">3.11 MB</strong></span><span class="text-xs px-2.5 py-1 rounded-full border border-graphite-border text-txt-secondary">Android</span></span><span class="block mt-4 pt-3.5 border-t border-dashed border-graphite-border"><strong class="text-txt-primary text-[13px]">🔒 SHA-256 Terverifikasi</strong></span><span class="block mt-2 rounded-xl border border-emerald-400/25 bg-emerald-400/5 px-3 py-2.5 font-mono text-[11px] leading-[1.8] text-emerald-200 break-all">0104dea6 49d152f0 df3b5567 2e97b032 a52d92eb 7eee12aa a4a91d4e 1de607b1</span>',
                 changelog: [
                     { title: 'v1.0.0 — Rilis Perdana', icon: 'sparkles', color: 'text-emerald-400', items: [
                         'Rilis resmi perdana My Bustanul Muhibbin',
@@ -1142,6 +1142,10 @@
             const dl = document.getElementById('dl-download');
             dl.classList.toggle('hidden', !app.downloadUrl);
             if (app.downloadUrl) dl.href = app.downloadUrl;
+            document.getElementById('dl-official').classList.toggle('hidden', !app.downloadUrl);
+            dl.style.background = app.downloadUrl ? 'linear-gradient(90deg,#059669,#14b8a6)' : '';
+            const ver = document.getElementById('dl-app-version');
+            ver.className = 'font-mono text-xs px-2.5 py-1 rounded-full border ' + (app.downloadUrl ? 'bg-emerald-400/10 text-emerald-400 border-emerald-400/30' : 'bg-accent-blue/15 text-accent-blue border-accent-blue/30');
             const contact = document.getElementById('dl-contact');
             contact.classList.toggle('hidden', !app.supportEmail);
             if (app.supportEmail) contact.href = 'mailto:' + app.supportEmail + '?subject=' + encodeURIComponent(app.name + ' release question');
