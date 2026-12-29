@@ -561,7 +561,7 @@
             </div>
             <div class="p-6 space-y-4">
                 <div class="flex items-center gap-3">
-                    <div id="dl-icon" class="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-600 to-violet-600 flex items-center justify-center text-txt-primary shadow-md shrink-0"><i id="dl-icon-i" data-lucide="palette" class="w-6 h-6"></i></div>
+                    <div id="dl-icon" class="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-600 to-violet-600 flex items-center justify-center text-txt-primary shadow-md shrink-0 overflow-hidden"><i id="dl-icon-i" data-lucide="palette" class="w-6 h-6"></i><img id="dl-icon-img" alt="" class="hidden w-full h-full object-cover"></div>
                     <div class="min-w-0">
                         <div class="flex flex-wrap items-center gap-1.5">
                             <span id="dl-app-name" class="font-bold text-lg text-txt-primary">Gradience</span>
@@ -695,6 +695,7 @@
                 author: 'Seignoer',
                 iconBg: 'from-emerald-600 to-teal-500',
                 iconName: 'book-open',
+                iconImg: 'my-bustanul-muhibbin/logo.webp',
                 metaLabel: 'Official release',
                 description: 'Aplikasi pendamping majelis sholawat untuk memudahkan jamaah mengakses dan mengikuti bacaan majelis di mana pun dan kapan pun: kumpulan sholawat pilihan, Maulid Ad-Diba\u2019i, Simthud Duror, dan Al-Barzanji, Jadwal Selapanan beserta pengingat, dan Mutiara Qur\u2019an.',
                 supportEmail: 'majlisbustanulmuhibbin@gmail.com',
@@ -805,9 +806,7 @@
                     <div>
                         <div class="flex items-start justify-between gap-4">
                             <div class="flex items-center gap-3 sm:gap-3.5 min-w-0">
-                                <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br ${app.iconBg} flex items-center justify-center text-txt-primary shadow-md shrink-0">
-                                    <i data-lucide="${app.iconName}" class="w-5 h-5 sm:w-6 sm:h-6"></i>
-                                </div>
+                                ${app.iconImg ? `<img src="${app.iconImg}" alt="${app.name} logo" class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl object-cover shadow-md shrink-0">` : `<div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br ${app.iconBg} flex items-center justify-center text-txt-primary shadow-md shrink-0"><i data-lucide="${app.iconName}" class="w-5 h-5 sm:w-6 sm:h-6"></i></div>`}
                                 <div class="min-w-0">
                                     <div class="flex items-center gap-1.5 sm:gap-2">
                                         <h3 class="flex flex-wrap items-center gap-1.5 sm:gap-2">${titleHtml}
@@ -1144,6 +1143,7 @@
             document.getElementById('dl-package').textContent = app.package;
             const dic=document.getElementById('dl-icon'); dic.className='w-12 h-12 rounded-2xl bg-gradient-to-br '+app.iconBg+' flex items-center justify-center text-txt-primary shadow-md shrink-0';
             document.getElementById('dl-icon-i').setAttribute('data-lucide',app.iconName);
+            const dimg=document.getElementById('dl-icon-img'); dimg.classList.toggle('hidden',!app.iconImg); document.getElementById('dl-icon-i').classList.toggle('hidden',!!app.iconImg); if(app.iconImg)dimg.src=app.iconImg;
             document.getElementById('dl-app-version').textContent = app.version;
             document.getElementById('dl-note-main').innerHTML = app.downloadNote || '';
             const extra = document.getElementById('dl-note-extra');
