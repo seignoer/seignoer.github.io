@@ -566,8 +566,8 @@
                 </div>
                 <div class="p-4 rounded-2xl bg-graphite-bg border border-graphite-border space-y-2.5 text-sm text-txt-secondary leading-relaxed">
                     <p class="flex items-start gap-2.5">
-                        <i data-lucide="hourglass" class="w-4 h-4 text-accent-violet shrink-0 mt-0.5"></i>
-                        <span id="dl-note-main"><strong class="text-txt-primary">The final official APK is still being prepared.</strong> The download link and its genuine SHA-256 checksum will be published on Gradience&rsquo;s official release page as soon as the final build is ready. We do not post placeholder links or hashes.</span>
+                        <i id="dl-note-icon" data-lucide="hourglass" class="w-4 h-4 text-accent-violet shrink-0 mt-0.5"></i>
+                        <span id="dl-note-main" class="flex-1"><strong class="text-txt-primary">The final official APK is still being prepared.</strong> The download link and its genuine SHA-256 checksum will be published on Gradience&rsquo;s official release page as soon as the final build is ready. We do not post placeholder links or hashes.</span>
                     </p>
                     <p class="flex items-start gap-2.5">
                         <i data-lucide="shield-check" class="w-4 h-4 text-accent-blue shrink-0 mt-0.5"></i>
@@ -1142,6 +1142,7 @@
             const dl = document.getElementById('dl-download');
             dl.classList.toggle('hidden', !app.downloadUrl);
             if (app.downloadUrl) dl.href = app.downloadUrl;
+            const ni=document.getElementById('dl-note-icon'); if(ni){ni.setAttribute('data-lucide',app.downloadUrl?'badge-check':'hourglass'); ni.className='w-4 h-4 shrink-0 mt-0.5 '+(app.downloadUrl?'text-emerald-400':'text-accent-violet');}
             document.getElementById('dl-official').classList.toggle('hidden', !app.downloadUrl);
             dl.style.background = app.downloadUrl ? 'linear-gradient(90deg,#059669,#14b8a6)' : '';
             const ver = document.getElementById('dl-app-version');
