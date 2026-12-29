@@ -1,0 +1,18 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Data My Bustanul Muhibbin</title><meta name="robots" content="noindex">
+<style>body{margin:0;background:#101216;color:#F2F3F5;font-family:system-ui,sans-serif}main{max-width:720px;margin:auto;padding:28px 18px 48px}h1{font-size:28px;margin:8px 0}p{color:#9AA0AB;line-height:1.6}.card{background:#1A1D23;border:1px solid #2C2F38;border-radius:20px;padding:20px;margin:16px 0}.chip{display:inline-block;background:linear-gradient(90deg,#059669,#14b8a6);color:#fff;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700}dt{color:#9AA0AB;font-size:13px}dd{margin:2px 0 12px;font-weight:600}a{color:#2dd4bf}li{margin:6px 0}</style></head>
+<body><main><span class="chip">My Bustanul Muhibbin</span><h1>Data Pembaruan Aplikasi</h1>
+<p>Halaman ini menampilkan isi <a href="../data.json">data.json</a> yang dibaca aplikasi untuk pembaruan lirik, bacaan Maulid, jadwal Selapanan, dan agenda — tanpa perlu update aplikasi.</p>
+<div id="isi"><div class="card">Memuat data…</div></div>
+<p><a href="../">← Kembali ke halaman aplikasi</a></p></main>
+<script>
+fetch('../data.json').then(r=>r.json()).then(d=>{
+ const s=d.selapanan||{};const list=a=>a&&a.length?'<ul>'+a.map(x=>'<li>'+(x.title||x.judul||'')+'</li>').join('')+'</ul>':'<p>Belum ada.</p>';
+ document.getElementById('isi').innerHTML=
+ '<div class="card"><h2>Versi Data '+d.versi+'</h2></div>'+
+ '<div class="card"><h2>Selapanan</h2><dl><dt>Patokan Ahad Pon</dt><dd>'+(s.anchorAhadPon||'-')+'</dd><dt>Jam Mulai</dt><dd>'+(s.jamMulai||'-')+' WIB</dd><dt>Tempat</dt><dd>'+(s.tempat||'-')+'</dd>'+(s.tuanRumah?'<dt>Tuan Rumah</dt><dd>'+s.tuanRumah+'</dd>':'')+(s.desa?'<dt>Desa</dt><dd>'+s.desa+'</dd>':'')+'</dl></div>'+
+ '<div class="card"><h2>Agenda Khusus</h2>'+list(d.agenda)+'</div>'+
+ '<div class="card"><h2>Koreksi & Tambahan Sholawat</h2>'+list(d.sholawat)+'</div>'+
+ '<div class="card"><h2>Koreksi & Tambahan Maulid</h2>'+list(d.maulid)+'</div>';
+}).catch(()=>{document.getElementById('isi').innerHTML='<div class="card">Data belum bisa dimuat.</div>'});
+</script></body></html>
