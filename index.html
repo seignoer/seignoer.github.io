@@ -413,9 +413,7 @@
             <!-- Modal Header -->
             <div class="px-6 py-5 bg-graphite-surface2 border-b border-graphite-border flex items-center justify-between">
                 <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-2xl bg-accent-blue/15 border border-accent-blue/30 flex items-center justify-center text-accent-blue">
-                        <i data-lucide="history" class="w-5 h-5"></i>
-                    </div>
+                    <img id="cl-icon-img" src="" alt="" class="w-10 h-10 rounded-lg object-cover shrink-0">
                     <div>
                         <div class="flex items-center gap-2">
                             <h3 id="cl-app-name" class="font-bold text-lg text-txt-primary">Gradience</h3>
@@ -435,10 +433,8 @@
             </div>
 
             <!-- Modal Footer -->
-            <div class="px-6 py-4 bg-graphite-bg/60 border-t border-graphite-border flex flex-wrap items-center justify-between gap-3">
-                <span class="text-xs text-txt-secondary font-mono break-all" id="cl-package-name">com.seignoer.gradience</span>
+            <div class="px-6 py-4 bg-graphite-bg/60 border-t border-graphite-border flex flex-wrap items-center justify-end gap-3">
                 <div class="flex flex-wrap items-center gap-2">
-                    <button onclick="closeModal('changelog-modal')" class="btn-action px-4 py-2 rounded-xl border border-graphite-border text-txt-primary text-xs font-semibold">Close</button>
                     <button id="cl-download-btn" class="btn-action inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-graphite-border text-txt-primary text-xs font-semibold">
                         <i data-lucide="download" class="w-3.5 h-3.5"></i>
                         <span>Download Info</span>
@@ -1022,17 +1018,17 @@
 
             document.getElementById('cl-app-name').textContent = app.name;
             document.getElementById('cl-app-version').textContent = app.version;
-            document.getElementById('cl-app-meta').textContent = 'A Seiglabs Project • Designed and developed by Seignoer';
-            document.getElementById('cl-package-name').textContent = app.package;
+            document.getElementById('cl-app-meta').textContent = app.package; document.getElementById('cl-icon-img').src = app.iconImg || '';
 
-            document.getElementById('cl-body').innerHTML = (app.changelog || []).map(section => `
-                <div class="space-y-2">
-                    <div class="inline-flex items-center gap-1.5 font-mono text-xs font-semibold uppercase tracking-wider ${section.color}">
-                        <i data-lucide="${section.icon}" class="w-3.5 h-3.5"></i>
-                        <span>${section.title}</span>
-                    </div>
-                    <ul class="space-y-1.5 pl-4 border-l-2 border-graphite-border text-txt-secondary">
-                        ${section.items.map(item => `<li class="leading-relaxed">&bull; ${item}</li>`).join('')}
+            const clColor = app.id === 'my-bustanul-muhibbin' ? '#34d399' : '#4388FF';
+            const clLatest = app.id === 'my-bustanul-muhibbin' ? 'TERBARU' : 'LATEST';
+            document.getElementById('cl-body').innerHTML = (app.changelog || []).map((section, n, arr) => `
+                <div style="position:relative;padding-left:28px;padding-bottom:22px">
+                    ${n < arr.length - 1 ? `<div style="position:absolute;left:6px;top:10px;bottom:0;width:2px;background:${n === 0 ? `linear-gradient(${clColor},#2C2F38)` : '#2C2F38'}"></div>` : ''}
+                    <div style="position:absolute;left:0;top:2px;width:14px;height:14px;border-radius:50%;background:#101216;border:3px solid ${n === 0 ? clColor : '#2C2F38'}"></div>
+                    <span class="font-mono text-xs px-2 py-0.5 rounded-md bg-graphite-bg border border-graphite-border" style="color:${clColor}">${section.title.toLowerCase()}</span>${n === 0 ? `<span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded-full ml-2" style="background:${clColor}22;color:${clColor};border:1px solid ${clColor}55">${clLatest}</span>` : ''}
+                    <ul class="mt-3 space-y-2.5 text-sm text-txt-secondary leading-relaxed font-body">
+                        ${section.items.map(item => `<li class="flex gap-2.5"><i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0" style="color:${clColor}"></i><span>${item}</span></li>`).join('')}
                     </ul>
                 </div>
             `).join('');
