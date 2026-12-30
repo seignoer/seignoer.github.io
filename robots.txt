@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://seignoer.github.io/sitemap.xml
